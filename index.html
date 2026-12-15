@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit 6 Exponents: narrated notes</title>
+<meta name="claude:search" content="Narrated, interactive algebra notes on exponents for students who missed class. Each page reads the lesson aloud and reveals worked examples step by step, then students type answers into blanks and check them instantly. Covers the product, power, zero, quotient and negative exponent rules, linear vs exponential, scientific notation, exponential growth and decay graphs, and compound interest, ending with a score summary to copy.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f3f5f8,#0d141d);--card:light-dark(#fff,#152131);--ink:light-dark(#1d1d1f,#e8eef6);--soft:light-dark(#555,#a9b6c6);
+--navy:light-dark(#1f3a5f,#8fb4e3);--band:#1f3a5f;--tint:light-dark(#eef3f9,#1b2b40);--gray:light-dark(#f4f4f4,#1a2637);--line:light-dark(#d9dee5,#2a3a50);
+--ok:light-dark(#1e7d32,#6fd08a);--okbg:light-dark(#e7f5ea,#13301c);--bad:light-dark(#c62828,#ff8a80);--badbg:light-dark(#fdecec,#3a1717);
+--warn:light-dark(#fff7e0,#30280f);--blue:light-dark(#1a73e8,#7fb2ff);--green:light-dark(#2e7d32,#7ccf82);--red:light-dark(#c62828,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Lexend',system-ui,sans-serif;overflow-x:clip;padding-bottom:150px}
+button,input,select{font:inherit;color:inherit}
+sup{font-size:.68em;line-height:0}
+header{background:var(--band);color:#fff;padding:14px 16px 0}
+.hin{max-width:900px;margin:0 auto}
+.htop{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.course{font-size:13px;opacity:.85}
+h1{margin:2px 0 0;font-size:30px;line-height:1.1}
+.score{background:rgba(255,255,255,.14);border-radius:30px;padding:6px 14px;font-size:14px;white-space:nowrap}
+nav{display:flex;gap:6px;overflow-x:auto;padding:12px 0;scrollbar-width:thin}
+nav button{flex:none;border:0;border-radius:20px;padding:8px 12px;background:rgba(255,255,255,.12);color:#fff;font-size:13px;cursor:pointer;min-height:40px}
+nav button[aria-current=true]{background:#fff;color:#1f3a5f;font-weight:600}
+nav button .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#7ccf82;margin-left:6px;vertical-align:middle}
+main{max-width:900px;margin:18px auto;padding:0 12px}
+.slide{background:var(--card);border-radius:14px;padding:22px 22px 18px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.sh{display:flex;align-items:center;gap:12px;border-bottom:3px solid var(--navy);padding-bottom:8px;margin-bottom:14px}
+.sh .code{background:var(--band);color:#fff;font-weight:700;padding:3px 10px;border-radius:6px}
+.sh h2{margin:0;font-size:24px;line-height:1.15;color:var(--navy)}
+.b{transition:opacity .45s, transform .45s}
+.b.pend{opacity:.07;transform:translateY(4px)}
+.rule{border:2.5px solid var(--navy);background:var(--tint);border-radius:12px;padding:12px 16px;margin:12px 0;text-align:center}
+.rbig{font-size:19px;font-weight:600}.rf{font-size:23px;margin-top:4px}.why{font-size:14px;color:var(--soft);margin-top:6px}
+.box{position:relative;border-radius:12px;padding:22px 16px 14px;margin:22px 0 12px}
+.watch{background:var(--gray);border:1.5px solid var(--line)}
+.turn{border:2px dashed var(--navy)}
+.tag{position:absolute;top:-12px;left:14px;background:var(--band);color:#fff;font-size:12px;font-weight:600;padding:3px 12px;border-radius:20px}
+.watch>.tag{background:#555}
+.pt{font-size:22px;font-weight:600;margin-bottom:6px}
+.step{display:grid;grid-template-columns:28px minmax(0,1fr) minmax(0,1.3fr);gap:10px;align-items:center;padding:7px 0;border-bottom:1px dotted var(--line)}
+.sn{width:24px;height:24px;border-radius:50%;background:var(--band);color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.sl{font-size:14px;color:var(--soft)}.sm{font-size:18px}
+.res{text-align:right;margin-top:8px}
+.boxed{display:inline-block;border:2.5px solid var(--navy);border-radius:7px;padding:2px 12px;font-size:20px;font-weight:600;background:var(--card)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.two .step{grid-template-columns:28px minmax(0,1fr) minmax(0,1fr)}
+.note{font-size:14px;background:var(--gray);border-radius:8px;padding:8px 12px;margin:10px 0}
+.warn{background:var(--warn);border-left:5px solid #f2a900;padding:10px 14px;border-radius:8px;font-size:15px}
+.vs{display:flex;justify-content:center;gap:24px;flex-wrap:wrap;font-size:18px;margin-top:6px}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.2;margin:0 2px}
+.fr>span:first-child{border-bottom:1.6px solid currentColor;padding:0 3px 2px}.fr>span:last-child{padding-top:2px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.prob{border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--card);display:flex;flex-direction:column;gap:8px}
+.prob.ok{border-color:var(--ok);background:var(--okbg)}
+.q{font-size:18px}.q .n{font-weight:700;margin-right:4px}
+.a{font-size:20px;display:flex;align-items:center;flex-wrap:wrap;gap:2px}
+.in{width:3.2em;font-size:18px;padding:3px 4px;border:2px solid var(--line);border-radius:6px;background:var(--card);text-align:center;vertical-align:middle}
+sup .in{font-size:16px;width:2.6em;padding:1px 2px;vertical-align:.6em}
+.in:focus{outline:3px solid var(--blue);outline-offset:1px}
+.in.good{border-color:var(--ok);background:var(--okbg)}.in.wrong{border-color:var(--bad);background:var(--badbg)}
+.ctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.btn,.chk,.show{border:0;border-radius:8px;padding:8px 16px;min-height:44px;cursor:pointer;font-weight:600}
+.chk{background:var(--band);color:#fff}
+.show{background:transparent;border:1.5px solid var(--line)}
+.fb{font-size:14px}.fb.good{color:var(--ok);font-weight:600}.fb.bad{color:var(--bad)}
+.chs{display:inline-flex;gap:6px;flex-wrap:wrap}
+.ch{border:1.5px solid var(--line);background:var(--card);border-radius:22px;padding:6px 14px;min-height:44px;cursor:pointer;font-size:15px}
+.ch.sel{border-color:var(--navy);font-weight:600}
+.ch.sel.good{border-color:var(--ok);background:var(--okbg);color:var(--ok)}
+.ch.sel.wrong{border-color:var(--bad);background:var(--badbg);color:var(--bad)}
+.shake{animation:sh .3s}@keyframes sh{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+table.xy{border-collapse:collapse;font-size:16px}
+table.xy th,table.xy td{border:1.5px solid var(--soft);padding:3px 10px;text-align:center;min-width:44px;height:34px}
+table.xy th{background:var(--gray)}
+table.xy td.nt{border:0;text-align:left;font-size:14px;color:var(--navy)}
+table.xy .in{width:3.4em}
+svg.graph{max-width:100%;height:auto}
+svg .gl{stroke:var(--line);stroke-width:1}svg .ax{stroke:var(--ink);stroke-width:1.5}svg .tk{font-size:10px;fill:var(--soft)}
+.keyonly{display:none}.keyonly.on{display:inline}
+.cmp{border-radius:12px;padding:12px;text-align:center;border:2px solid}
+.cmp.lin{border-color:var(--green)}.cmp.exp{border-color:var(--blue)}.cmp.dec{border-color:var(--red)}
+.ch1{font-weight:700;font-size:16px}.cbig{font-size:18px;margin:4px 0 8px}
+.cmrow{display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap}
+.order{display:flex;gap:10px;flex-wrap:wrap;background:var(--tint);border:2px solid var(--navy);border-radius:12px;padding:12px}
+.order>div{flex:1 1 180px;text-align:center;font-size:15px}
+.on{display:inline-flex;width:24px;height:24px;border-radius:50%;background:var(--band);color:#fff;align-items:center;justify-content:center;font-weight:700;font-size:12px;margin-right:4px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px}
+.card{border:2px solid var(--navy);border-radius:12px;padding:10px;text-align:center}
+.cn{font-weight:700;color:#fff;background:var(--band);border-radius:6px;padding:2px 0;font-size:14px}
+.cw{font-size:14px;margin:8px 0}.cm{font-size:19px}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin:14px 0}
+.how div{background:var(--tint);border-radius:10px;padding:12px;font-size:15px}
+.how b{display:block;color:var(--navy);margin-bottom:2px}
+.pager{display:flex;justify-content:space-between;gap:10px;margin-top:18px}
+.btn{background:var(--gray);border:1.5px solid var(--line)}
+.btn.pri{background:var(--band);color:#fff;border-color:var(--band)}
+.ln{display:grid;grid-template-columns:auto 1fr;gap:8px 10px;align-items:center;font-size:17px}
+.ci .a{font-size:17px}
+.sum td,.sum th{padding:6px 10px;border-bottom:1px solid var(--line);text-align:left;font-size:15px}
+.sum{border-collapse:collapse;width:100%;margin:10px 0}
+.name{font-size:16px;padding:8px 10px;border:2px solid var(--line);border-radius:8px;background:var(--card);width:min(100%,320px)}
+textarea.copy{width:100%;min-height:150px;font:14px/1.4 ui-monospace,monospace;border:1px solid var(--line);border-radius:8px;padding:8px;background:var(--gray)}
+.player{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);box-shadow:0 -2px 10px rgba(0,0,0,.08);padding:10px 12px;z-index:5}
+.pin{max-width:900px;margin:0 auto;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.cap{flex:1 1 300px;font-size:15px;min-height:44px;display:flex;align-items:center;color:var(--ink)}
+.pbtn{border:0;background:var(--gray);border-radius:50%;width:44px;height:44px;cursor:pointer;font-size:16px;display:inline-flex;align-items:center;justify-content:center}
+.pbtn.big{background:var(--band);color:#fff;width:52px;height:52px;font-size:20px}
+.pbtn:focus-visible,.btn:focus-visible,.ch:focus-visible,.chk:focus-visible,nav button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.spd{border:1.5px solid var(--line);border-radius:8px;padding:6px;background:var(--card);min-height:44px}
+.lnk{background:none;border:0;color:var(--navy);text-decoration:underline;cursor:pointer;font-size:14px;min-height:44px}
+.bar{height:4px;background:var(--line);border-radius:4px;overflow:hidden;flex-basis:100%}
+.bar i{display:block;height:100%;background:var(--blue);width:0;transition:width .3s}
+@media (max-width:600px){h1{font-size:24px}.slide{padding:16px 12px}.step{grid-template-columns:28px 1fr}.step .sm{grid-column:2}.sh h2{font-size:20px}}
+@media (prefers-reduced-motion:reduce){.b,.bar i{transition:none}.shake{animation:none}}
+</style>
+</head>
+<body>
+<header><div class="hin">
+  <div class="htop">
+    <div><div class="course">Foundations Alg 1 Sem 2</div><h1>Unit 6: Exponents</h1></div>
+    <div class="score" id="score">Solved 0 / 0</div>
+  </div>
+  <nav id="nav" aria-label="Lessons"></nav>
+</div></header>
+<main id="main"><div class="slide">Loading the lesson…</div></main>
+<div class="player" role="region" aria-label="Narration">
+  <div class="pin">
+    <button class="pbtn" id="prevB" aria-label="Previous sentence" title="Previous sentence">⏮</button>
+    <button class="pbtn big" id="playB" aria-label="Play narration" title="Play">▶</button>
+    <button class="pbtn" id="nextB" aria-label="Next sentence" title="Next sentence">⏭</button>
+    <div class="cap" id="cap" aria-live="polite">Press ▶ to hear this page read to you.</div>
+    <select class="spd" id="spd" aria-label="Speed"><option value=".8">Slow</option><option value=".95" selected>Normal</option><option value="1.15">Fast</option></select>
+    <button class="lnk" id="allB">Show all steps</button>
+    <div class="bar"><i id="barI"></i></div>
+  </div>
+</div>
+
+<script>
+{
+/* ---------- helpers ---------- */
+const fr=(n,d)=>`<span class="fr"><span>${n}</span><span>${d}</span></span>`;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const inp=a=>{const w=Math.max(2.2,a.split('|')[0].length*.7+1.6);return `<input class="in" data-a="${esc(a)}" style="width:${w}em" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="answer">`};
+// template: ^{ans} -> superscript blank, {ans} -> blank, ^(...) or ^n -> superscript
+const T=s=>s.replace(/\^\{([^}]*)\}/g,(m,a)=>`<sup>${inp(a)}</sup>`).replace(/\{([^}]*)\}/g,(m,a)=>inp(a)).replace(/\^\(([^)]*)\)|\^([−-]?\d+)/g,(m,a,b)=>`<sup>${a??b}</sup>`);
+const step=(n,l,m,b)=>`<div class="step b" data-b="${b}"><span class="sn">${n}</span><span class="sl">${l}</span><span class="sm">${T(m)}</span></div>`;
+const res=(h,b)=>`<div class="res b" data-b="${b}">Answer: <span class="boxed">${T(h)}</span></div>`;
+const rule=(big,f,extra,b)=>`<div class="rule b" data-b="${b}"><div class="rbig">${T(big)}</div>${f?`<div class="rf">${T(f)}</div>`:''}${extra?`<div class="why">${T(extra)}</div>`:''}</div>`;
+const chs=(opts,ok)=>`<span class="chs" data-ok="${ok}">${opts.map(o=>`<button type="button" class="ch" data-v="${o}">${o}</button>`).join('')}</span>`;
+let SID='';
+const prob=({n,q,a='',hint='',wide=false})=>`<div class="prob" data-id="${SID}-${n}" data-hint="${esc(hint)}"${wide?' style="grid-column:1/-1"':''}>
+  <div class="q"><span class="n">${n}.</span>${T(q)}</div>${a?`<div class="a">${a}</div>`:''}
+  <div class="ctl">${a.includes('<input')?'<button type="button" class="chk">Check</button>':''}<button type="button" class="show" hidden>Show answer</button><span class="fb" role="status"></span></div></div>`;
+const turn=(ps,label='Your Turn')=>`<div class="box turn"><div class="tag">${label}</div><div class="grid">${ps.map(prob).join('')}</div></div>`;
+const watch=(inner)=>`<div class="box watch"><div class="tag">Watch Me</div>${inner}</div>`;
+
+function graph({xmin=-5,xmax=5,ymin=-1,ymax=10,w=230,h=230,fn=null,pts=[],color='var(--blue)',hide=false,labels=true}){
+  const sx=x=>(x-xmin)/(xmax-xmin)*w, sy=y=>h-(y-ymin)/(ymax-ymin)*h;
+  let g='';
+  for(let x=xmin;x<=xmax;x++)g+=`<line x1="${sx(x)}" y1="0" x2="${sx(x)}" y2="${h}" class="gl"/>`;
+  for(let y=ymin;y<=ymax;y++)g+=`<line x1="0" y1="${sy(y)}" x2="${w}" y2="${sy(y)}" class="gl"/>`;
+  g+=`<line x1="0" y1="${sy(0)}" x2="${w}" y2="${sy(0)}" class="ax"/><line x1="${sx(0)}" y1="0" x2="${sx(0)}" y2="${h}" class="ax"/>`;
+  if(labels){for(let x=xmin;x<=xmax;x++)if(x&&x%2===0)g+=`<text x="${sx(x)}" y="${sy(0)+12}" class="tk" text-anchor="middle">${x}</text>`;
+    for(let y=ymin;y<=ymax;y++)if(y&&y%2===0)g+=`<text x="${sx(0)-4}" y="${sy(y)+3}" class="tk" text-anchor="end">${y}</text>`;}
+  let c='';
+  if(fn){let d='',pen=false;for(let i=0;i<=400;i++){const x=xmin+(xmax-xmin)*i/400,y=fn(x);if(!isFinite(y)||y>ymax+.5||y<ymin-.5){pen=false;continue}d+=`${pen?'L':'M'}${sx(x).toFixed(1)},${sy(y).toFixed(1)} `;pen=true}
+    c+=`<path d="${d}" fill="none" stroke="${color}" stroke-width="2.5"/>`;}
+  for(const [x,y] of pts)c+=`<circle cx="${sx(x)}" cy="${sy(y)}" r="4" fill="${color}"/>`;
+  return `<svg class="graph" width="${w}" height="${h}" viewBox="-2 -2 ${w+4} ${h+4}" role="img" aria-label="graph">${g}<g class="${hide?'keyonly':''}">${c}</g></svg>`;
+}
+const table=(xs,ys,notes)=>`<table class="xy"><tr><th>x</th><th>y</th>${notes?'<th class="nt" style="background:none;border:0"></th>':''}</tr>${xs.map((x,i)=>`<tr><td>${x}</td><td>${ys[i]}</td>${notes?`<td class="nt">${notes[i]??''}</td>`:''}</tr>`).join('')}</table>`;
+
+/* ---------- slides ---------- */
+const S=[];
+const NAV={start:'Start',product:'6.1 Product rule','power-zero':'6.1 Power & zero',mixed:'6.2 Mixed practice',quotient:'6.3 Quotient rule',negative:'6.3 Negative rule','linear-exp':'6.6 Linear vs. exp.','sci-notation':'6.6 Sci. notation','growth-decay':'6.7 Growth & decay',interest:'6.8 Interest',summary:'Summary',finish:'Finish'};
+const add=(id,code,title,html,beats)=>S.push({id,code,title,html,beats});
+
+SID='start';
+add('start','6','Start here',`
+<p style="font-size:18px;margin-top:0">These are the Unit 6 notes, read out loud. Use them if you missed class or want a redo.</p>
+<div class="how">
+  <div><b>1. Listen</b>Press ▶ at the bottom. Each step appears as it's explained.</div>
+  <div><b>2. Try it</b>Type your answers in the boxes and press <b>Check</b>.</div>
+  <div><b>3. Show your teacher</b>Finish at the last page and copy your score.</div>
+</div>
+<div class="note">Tip: to type a negative, use the minus key: <b>-2</b>. For a fraction, use a slash: <b>1/3</b>. Use your packet to write down the examples as you go.</div>
+<h3 style="color:var(--navy);margin:18px 0 8px">Exponent rules cheat sheet</h3>
+<div class="cards">
+  <div class="card"><div class="cn">Product</div><div class="cw">Multiplying?<br><b>ADD</b> exponents</div><div class="cm">${T('x^2 · x^3 = x^5')}</div></div>
+  <div class="card"><div class="cn">Power</div><div class="cw">Power of a power?<br><b>MULTIPLY</b> exponents</div><div class="cm">${T('(x^2)^3 = x^6')}</div></div>
+  <div class="card"><div class="cn">Quotient</div><div class="cw">Dividing?<br><b>SUBTRACT</b> exponents</div><div class="cm">${fr(T('x^5'),T('x^2'))} = ${T('x^3')}</div></div>
+  <div class="card"><div class="cn">Zero</div><div class="cw">Power of 0?<br>It's just <b>1</b></div><div class="cm">${T('x^0 = 1')}</div></div>
+  <div class="card"><div class="cn">Negative</div><div class="cw">Cross the line,<br><b>change the sign</b></div><div class="cm">${T('x^−2')} = ${fr(1,T('x^2'))}</div></div>
+</div>`,[
+{s:"Welcome to Unit 6, Exponents."},
+{s:"On every page, press play to hear the lesson. The steps will show up one at a time."},
+{s:"Then it's your turn. Type your answer in the boxes and press Check. If you get stuck, you'll get a hint."},
+{s:"At the end, copy your score and send it to your teacher. Press Next to start lesson 6.1."}]);
+
+SID='p61a';
+add('product','6.1','Exponent basics & the product rule',`
+<div class="b" data-b="1" style="display:flex;gap:24px;align-items:center;flex-wrap:wrap">
+  <div style="font-size:52px;font-weight:600">2<sup style="color:var(--blue)">3</sup></div>
+  <div><div style="font-size:22px">${T('2^3')} = 2 · 2 · 2 = 8</div><div class="why" style="text-align:left">2 is the <b>base</b>. 3 is the <b>exponent</b>: how many times to multiply the base.</div></div>
+</div>
+<div class="warn b" data-b="2" style="margin-top:12px"><b>Watch out!</b> The exponent only touches what it's stuck to, unless there are ( ).
+  <div class="vs"><span>${T('4x^3')} = 4 · x · x · x</span><span style="color:var(--soft)">vs.</span><span>${T('(4x)^3')} = 4x · 4x · 4x</span></div></div>
+${rule('Multiplying the same base? <u>ADD</u> the exponents.','x^(a) · x^(b) = x^(a + b)','Why? x^2 · x^3 = (x · x)(x · x · x) = x^5',3)}
+${watch(`<div class="pt b" data-b="4">${T('5x^3y^2 · 2xy^4')}</div>
+${step(1,'Multiply the numbers','5 · 2 = 10',5)}${step(2,'Add the x exponents','x^(3 + 1) = x^4',6)}${step(3,'Add the y exponents','y^(2 + 4) = y^6',7)}${res('10x^4y^6',8)}`)}
+${turn([
+ {n:1,q:'4^3 · 4^5',a:T('4^{8}'),hint:'Same base, 4. Add the exponents: 3 + 5.'},
+ {n:2,q:'5x^2 · x^3',a:T('{5}x^{5}'),hint:'The 5 just comes along. Add the x exponents: 2 + 3.'},
+ {n:3,q:'x^4y^5 · x^3y',a:T('x^{7}y^{6}'),hint:'Add x exponents (4 + 3) and y exponents (5 + 1). A plain y is y to the 1st.'}])}`,[
+{s:"Lesson 6.1. Exponent basics, and the product rule."},
+{b:1,s:"Look at 2 to the 3rd power. 2 is the base, and 3 is the exponent. The exponent tells you how many times to multiply the base. 2 times 2 times 2 is 8."},
+{b:2,s:"Watch out. The exponent only touches what it's stuck to. In 4 x cubed, only the x is cubed. But when 4 x is in parentheses, everything inside gets cubed."},
+{b:3,s:"Here's the product rule. When you multiply the same base, keep the base, and add the exponents."},
+{s:"For example, x squared times x cubed. That's two x's times three x's, so five x's. x to the 5th."},
+{b:4,s:"Let's do one together. 5 x cubed y squared, times 2 x y to the 4th."},
+{b:5,s:"Step 1. Multiply the numbers. 5 times 2 is 10."},
+{b:6,s:"Step 2. Add the x exponents. 3 plus 1 is 4. Remember, an x by itself is x to the 1st."},
+{b:7,s:"Step 3. Add the y exponents. 2 plus 4 is 6."},
+{b:8,s:"So the answer is 10, x to the 4th, y to the 6th."},
+{s:"Now it's your turn. Try problems 1 through 3. Type your answers in the boxes and press Check."}]);
+
+SID='p61b';
+add('power-zero','6.1','Power rule & zero rule',`
+${rule('Power to a power? <u>MULTIPLY</u> the exponents.','(x^(a))^(b) = x^(a · b)','Give the outside exponent to <b>every</b> piece inside the ( ), numbers too!',1)}
+${watch(`<div class="pt b" data-b="2">${T('(3x^4y^3)^3')}</div>
+${step(1,'Give the 3 to every piece','3^3 · (x^4)^3 · (y^3)^3',3)}${step(2,'Multiply the exponents','3^3 · x^12 · y^9',4)}${step(3,'Work out the number','3^3 = 3 · 3 · 3 = 27',5)}${res('27x^12y^9',6)}`)}
+${turn([
+ {n:4,q:'(x^4)^5',a:T('x^{20}'),hint:'Multiply the exponents: 4 × 5.'},
+ {n:5,q:'(3x^2)^3',a:T('{27}x^{6}'),hint:'Cube the 3 too: 3 · 3 · 3. Then multiply 2 × 3.'},
+ {n:6,q:'(4x^3y^5)^2',a:T('{16}x^{6}y^{10}'),hint:'4 squared is 16. Multiply each exponent by 2.'}])}
+${rule('Anything to the power of 0 is <u>1</u>.','x^0 = 1','',7)}
+${watch(`<div class="two">
+  <div class="b" data-b="8"><div class="pt">${T('(2x)^0')}</div><div class="why" style="text-align:left">The whole ( ) is to the 0 → <b>1</b></div></div>
+  <div class="b" data-b="9"><div class="pt">${T('2x^0')}</div><div class="why" style="text-align:left">Only the x is to the 0 → 2 · 1 = <b>2</b></div></div></div>`)}
+${turn([
+ {n:7,q:'7x^0',a:T('{7}'),hint:'Only the x is to the 0, so x becomes 1. 7 times 1 is…?'},
+ {n:8,q:'(7x)^0',a:T('{1}'),hint:'Everything in the ( ) is to the 0.'},
+ {n:9,q:'−2z^0x^2',a:T('{-2}x^{2}'),hint:'z to the 0 is 1, so it disappears. Type the negative with the minus key.'}])}`,[
+{s:"Still lesson 6.1. The power rule, and the zero rule."},
+{b:1,s:"The power rule. When you raise a power to another power, keep the base, and multiply the exponents."},
+{s:"The outside exponent goes to every piece inside the parentheses, and that includes the numbers."},
+{b:2,s:"Let's try one. 3 x to the 4th, y cubed, all in parentheses, to the 3rd power."},
+{b:3,s:"Step 1. Give the outside 3 to every piece. The 3, the x to the 4th, and the y cubed."},
+{b:4,s:"Step 2. Multiply the exponents. 4 times 3 is 12. 3 times 3 is 9."},
+{b:5,s:"Step 3. Work out the number. 3 cubed is 3 times 3 times 3, which is 27."},
+{b:6,s:"So the answer is 27, x to the 12th, y to the 9th."},
+{s:"Your turn. Try problems 4, 5, and 6."},
+{b:7,s:"Now the easiest rule. Anything to the zero power is 1. That's it."},
+{b:8,s:"In 2 x, in parentheses, to the zero, the whole thing is to the zero. So the answer is 1."},
+{b:9,s:"But in 2 x to the zero, with no parentheses, only the x is to the zero. The x becomes 1, so we get 2 times 1, which is 2."},
+{s:"Try problems 7, 8, and 9."}]);
+
+SID='p62';
+add('mixed','6.2','Mixed practice: which rule first?',`
+<div class="order b" data-b="1">
+  <div><span class="on">1</span><b>( ) with an exponent?</b><br>Power rule first</div>
+  <div><span class="on">2</span><b>Multiplying?</b><br>Product rule</div>
+  <div><span class="on">3</span><b>Power of 0?</b><br>Cross it out (= 1)</div>
+</div>
+${watch(`<div class="pt b" data-b="2">${T('(5x^3y^6)^2 · 2x^2y')}</div>
+${step(1,'Power rule on the ( )','25x^6y^12 · 2x^2y',3)}${step(2,'Multiply the numbers','25 · 2 = 50',4)}${step(3,'Add the exponents','x^(6 + 2) y^(12 + 1)',5)}${res('50x^8y^13',6)}`)}
+${turn([
+ {n:1,q:'(4xy^3z^4)^2',a:T('{16}x^{2}y^{6}z^{8}'),hint:'Square the 4. Multiply every exponent by 2. A plain x is x to the 1st.'},
+ {n:2,q:'(h^5)^2 · k^4 · k',a:T('h^{10}k^{5}'),hint:'Power rule: 5 × 2. Then product rule on k: 4 + 1.'},
+ {n:3,q:'(x^2y^4z^0)(x^4y^4z^6)',a:T('x^{6}y^{8}z^{6}'),hint:'z to the 0 is 1, so only z to the 6th is left. Add the x and y exponents.'},
+ {n:4,q:'(−3m^3n^2)^3 · (m^4n^6)^2',a:T('{-27}m^{17}n^{18}'),hint:'(−3) cubed is −27. Power rule first: m^9 n^6 times m^8 n^12. Then add.'}])}`,[
+{s:"Lesson 6.2. Mixed practice. When a problem has more than one rule, here's the order."},
+{b:1,s:"First, if there are parentheses with an exponent, use the power rule. Second, if you're multiplying, use the product rule. Third, anything to the zero power becomes 1, so cross it out."},
+{b:2,s:"Let's do one. 5 x cubed y to the 6th, in parentheses, squared. Times 2 x squared y."},
+{b:3,s:"Step 1. Power rule on the parentheses. 5 squared is 25. x to the 3 times 2 is x to the 6th. y to the 6 times 2 is y to the 12th."},
+{b:4,s:"Step 2. Multiply the numbers. 25 times 2 is 50."},
+{b:5,s:"Step 3. Add the exponents. For x, 6 plus 2. For y, 12 plus 1."},
+{b:6,s:"The answer is 50, x to the 8th, y to the 13th."},
+{s:"Your turn. Try problems 1 through 4. Use the order at the top of the page."}]);
+
+SID='p63a';
+add('quotient','6.3','Quotient rule',`
+${rule('Dividing the same base? <u>SUBTRACT</u> the exponents.',`${fr('x<sup>a</sup>','x<sup>b</sup>')} = x<sup>a − b</sup>`,`Always do <b>top − bottom</b>.`,1)}
+${watch(`<div class="pt b" data-b="2">${fr(T('8x^7'),T('2x^4'))}</div>
+${step(1,'Divide the numbers','8 ÷ 2 = 4',3)}${step(2,'Subtract exponents (top − bottom)','x^(7 − 4) = x^3',4)}${res('4x^3',5)}`)}
+<div class="note b" data-b="6">Numbers don't divide evenly? Simplify like a fraction: ${fr(5,15)} = ${fr(1,3)}</div>
+${turn([
+ {n:1,q:fr(T('x^5'),'x'),a:T('x^{4}'),hint:'The bottom x is x to the 1st. 5 − 1.'},
+ {n:2,q:fr(T('x^9y^5'),T('x^4y^2')),a:T('x^{5}y^{3}'),hint:'x: 9 − 4. y: 5 − 2.'},
+ {n:3,q:fr(T('5x^4'),T('15x^2')),a:fr(T('x^{2}'),T('{3}')),hint:'5 over 15 simplifies to 1 over 3. x: 4 − 2 = 2 stays on top.'}])}`,[
+{s:"Lesson 6.3. The quotient rule."},
+{b:1,s:"When you divide the same base, keep the base, and subtract the exponents. Always do the top exponent minus the bottom exponent."},
+{b:2,s:"Let's try one. 8 x to the 7th, over 2 x to the 4th."},
+{b:3,s:"Step 1. Divide the numbers. 8 divided by 2 is 4."},
+{b:4,s:"Step 2. Subtract the exponents, top minus bottom. 7 minus 4 is 3."},
+{b:5,s:"The answer is 4 x cubed."},
+{b:6,s:"If the numbers don't divide evenly, simplify them like a fraction. 5 over 15 is the same as 1 over 3."},
+{s:"Your turn. Try problems 1, 2, and 3. In problem 3, the answer is a fraction, so there's a box on top and a box on the bottom."}]);
+
+SID='p63b';
+add('negative','6.3','Negative rule',`
+${rule('Negative exponent? <u>Cross the line, change the sign.</u>',`x<sup>−2</sup> = ${fr(1,'x<sup>2</sup>')} &nbsp;&nbsp; ${fr(1,'x<sup>−2</sup>')} = x<sup>2</sup>`,'Move it to the other side of the fraction bar and the exponent turns positive. Only the base with the negative moves. Numbers in front stay put.',1)}
+${watch(`<div class="two">
+<div><div class="pt b" data-b="2">${T('3^−2')}</div>${step(1,'Cross the line',fr(1,T('3^2')),3)}${step(2,'Work it out',fr(1,9),4)}</div>
+<div><div class="pt b" data-b="5">${fr(T('2a^7'),T('a^9'))}</div>${step(1,'Quotient rule','2a^(7 − 9) = 2a^−2',6)}${step(2,'Cross the line (2 stays)',fr(2,T('a^2')),7)}</div></div>`)}
+${turn([
+ {n:1,q:'−2q^−3',a:fr(T('{-2}'),T('q^{3}')),hint:'Only q moves down. The −2 stays on top.'},
+ {n:2,q:fr(1,T('y^−5')),a:T('y^{5}'),hint:'The y is on the bottom with a negative, so it moves up and turns positive.'},
+ {n:3,q:fr(T('−4b^−3'),T('b^2')),a:fr(T('{-4}'),T('b^{5}')),hint:'Quotient rule first: −3 − 2 = −5. Then cross the line.'}])}
+${turn([
+ {n:4,q:fr(T('24x^4y^5'),T('8x^3y^8')),a:fr(T('{3}x'),T('y^{3}')),hint:'24 ÷ 8 = 3. x: 4 − 3 = 1. y: 5 − 8 = −3, so y moves to the bottom.'},
+ {n:5,q:'x^−2y^−3z^5',a:fr(T('z^{5}'),T('x^{2}y^{3}')),hint:'x and y have negatives, so they move to the bottom. z stays on top.'},
+ {n:6,q:fr(T('15z^7x^−4'),T('5z^4x^4')),a:fr(T('{3}z^{3}'),T('x^{8}')),hint:'15 ÷ 5 = 3. z: 7 − 4 = 3. x: −4 − 4 = −8, so x moves to the bottom.'}],'Put it all together')}`,[
+{s:"Still lesson 6.3. The negative rule."},
+{b:1,s:"A simplified answer can't have negative exponents. So if you see one: cross the line, change the sign."},
+{s:"Move that base to the other side of the fraction bar, and its exponent becomes positive. Only the base with the negative moves. Numbers in front stay where they are."},
+{b:2,s:"First example. 3 to the negative 2."},
+{b:3,s:"Cross the line. It becomes 1 over 3 squared."},
+{b:4,s:"3 squared is 9, so the answer is 1 ninth."},
+{b:5,s:"Second example. 2 a to the 7th, over a to the 9th."},
+{b:6,s:"Quotient rule first. 7 minus 9 is negative 2. So we have 2 a to the negative 2."},
+{b:7,s:"Now cross the line. Only the a moves down. The 2 stays on top. The answer is 2 over a squared."},
+{s:"Your turn. Try problems 1 through 3. Then put it all together with problems 4 through 6."}]);
+
+SID='p66a';
+const LE=['Linear','Exponential','Neither'];
+add('linear-exp','6.6','Linear vs. exponential',`
+<div class="two">
+  <div class="cmp lin b" data-b="1"><div class="ch1" style="color:var(--green)">LINEAR</div><div class="cbig"><b>ADD</b> the same amount</div>
+    <div class="cmrow">${table([0,1,2,3,4],[0,2,4,6,8],['','+2','+2','+2','+2'])}${graph({xmin:-1,xmax:5,ymin:-1,ymax:9,w:120,h:140,fn:x=>2*x,labels:false,color:'var(--green)'})}</div>
+    <div style="font-weight:600;margin-top:6px">Straight line · y = mx + b</div></div>
+  <div class="cmp exp b" data-b="2"><div class="ch1" style="color:var(--blue)">EXPONENTIAL</div><div class="cbig"><b>MULTIPLY</b> by the same amount</div>
+    <div class="cmrow">${table([0,1,2,3,4],[1,2,4,8,16],['','×2','×2','×2','×2'])}${graph({xmin:-3,xmax:5,ymin:-1,ymax:17,w:120,h:140,fn:x=>2**x,labels:false})}</div>
+    <div style="font-weight:600;margin-top:6px">Curve · y = a · b<sup>x</sup></div></div>
+</div>
+<div class="note b" data-b="3" style="text-align:center"><b>Neither?</b> No repeating + or × pattern, or a shape that isn't a line or an exponential curve.</div>
+${turn([
+ {n:1,q:'<br>'+table([0,1,2,3,4],[1,3,9,27,81])+chs(LE,'Exponential'),hint:'1 → 3 → 9 → 27. What are you doing each time: adding or multiplying?'},
+ {n:2,q:'<br>'+table([0,1,2,3,4],[0,3,6,9,12])+chs(LE,'Linear'),hint:'0 → 3 → 6 → 9. Same amount added each time?'},
+ {n:3,q:'<br>'+table([0,1,2,3,4],[0,1,2,3,6])+chs(LE,'Neither'),hint:'+1, +1, +1, then +3. Is the pattern the same all the way?'},
+ {n:4,q:'<br>'+graph({xmin:-6,xmax:6,ymin:-6,ymax:6,w:150,h:150,fn:x=>-1.25*x+5,labels:false,color:'var(--ink)'})+'<br>'+chs(LE,'Linear'),hint:'Is it a straight line?'},
+ {n:5,q:'<br>'+graph({xmin:-3,xmax:7,ymin:-6,ymax:4,w:150,h:150,fn:x=>-1.5*(x-2)**2+1,labels:false,color:'var(--ink)'})+'<br>'+chs(LE,'Neither'),hint:'It goes up AND comes back down. Exponential curves only go one way.'},
+ {n:6,q:'<br>'+graph({xmin:-4,xmax:6,ymin:-1,ymax:9,w:150,h:150,fn:x=>2.4*0.6**x,labels:false,color:'var(--ink)'})+'<br>'+chs(LE,'Exponential'),hint:'A curve that flattens out as it gets close to zero.'}])}`,[
+{s:"Lesson 6.6. How to tell linear and exponential functions apart."},
+{b:1,s:"Linear means you add the same amount every time. Here we add 2 each time. On a graph, linear is a straight line, like y equals m x plus b."},
+{b:2,s:"Exponential means you multiply by the same amount every time. Here we multiply by 2 each time. On a graph, exponential is a curve, like y equals a times b to the x."},
+{b:3,s:"If there's no repeating pattern, or the graph is some other shape, it's neither."},
+{s:"Your turn. For each table or graph, tap Linear, Exponential, or Neither. You'll find out right away if you're right."}]);
+
+SID='p66b';
+add('sci-notation','6.6','Scientific notation',`
+${rule('A short way to write HUGE and tiny numbers.','a × 10^(b)','<b>a</b> is between 1 and 10 · <b>Big</b> number → <b>b</b> is positive · <b>Tiny</b> number (0.00…) → <b>b</b> is negative',1)}
+${watch(`<div class="two">
+ <div><div style="font-weight:600;color:var(--navy)">Normal → scientific</div>
+  <div class="b" data-b="2"><div style="font-size:19px">47,300 → <b>${T('4.73 × 10^4')}</b></div><div class="why" style="text-align:left">Move the decimal 4 places to get 4.73. Big number, so +4.</div></div>
+  <div class="b" data-b="3"><div style="font-size:19px;margin-top:8px">0.0037 → <b>${T('3.7 × 10^−3')}</b></div><div class="why" style="text-align:left">Move the decimal 3 places to get 3.7. Tiny number, so −3.</div></div></div>
+ <div><div style="font-weight:600;color:var(--navy)">Scientific → normal</div>
+  <div class="b" data-b="4"><div style="font-size:19px">${T('2.5 × 10^3')} → <b>2,500</b></div><div class="why" style="text-align:left">Positive exponent: move right 3 (make it big).</div></div>
+  <div class="b" data-b="5"><div style="font-size:19px;margin-top:8px">${T('1.2 × 10^−7')} → <b>0.00000012</b></div><div class="why" style="text-align:left">Negative exponent: move left 7 (make it tiny).</div></div></div></div>`)}
+${turn([
+ {n:1,q:'140,000 → scientific',a:T('{1.4} × 10^{5}'),hint:'Move the decimal until you get 1.4. Count the moves. Big number, so positive.'},
+ {n:2,q:'0.000067 → scientific',a:T('{6.7} × 10^{-5}'),hint:'Move the decimal until you get 6.7. Count the moves. Tiny number, so negative.'},
+ {n:3,q:'3.2 × 10^4 → normal',a:T('{32000}'),hint:'Positive 4: move the decimal 4 places to the right. Fill empty spots with zeros.'},
+ {n:4,q:'5.1 × 10^−3 → normal',a:T('{0.0051}'),hint:'Negative 3: move the decimal 3 places to the left.'}])}
+<div class="note b" data-b="6"><b>Comparing?</b> Look at the exponent first: bigger exponent = bigger number. Same exponent? Compare the front numbers.</div>
+${turn([
+ {n:5,q:'3.7 × 10^5 ___ 8.5 × 10^4<br>'+chs(['<','>'],'>'),hint:'Compare exponents first: 5 vs. 4.'},
+ {n:6,q:'9.5 × 10^4 ___ 3.7 × 10^4<br>'+chs(['<','>'],'>'),hint:'Same exponent, so compare 9.5 and 3.7.'},
+ {n:7,q:'5 × 10^−1 ___ 3.7 × 10^0<br>'+chs(['<','>'],'<'),hint:'Compare exponents: −1 vs. 0. Which is bigger?'}],'Your Turn: compare')}`,[
+{s:"Still lesson 6.6. Scientific notation. It's a short way to write really big and really tiny numbers."},
+{b:1,s:"It looks like a, times 10 to the b. The a has to be between 1 and 10. For a big number, b is positive. For a tiny number, b is negative."},
+{b:2,s:"47,300. Move the decimal 4 places to get 4.73. It's a big number, so the exponent is positive 4."},
+{b:3,s:"0.0037. Move the decimal 3 places to get 3.7. It's a tiny number, so the exponent is negative 3."},
+{b:4,s:"Going back to a normal number: 2.5 times 10 to the 3rd. The exponent is positive, so move the decimal 3 places right. 2,500."},
+{b:5,s:"1.2 times 10 to the negative 7. The exponent is negative, so move the decimal 7 places left. That's a tiny number."},
+{s:"Your turn. Try problems 1 through 4. You don't need commas."},
+{b:6,s:"To compare numbers in scientific notation, look at the exponent first. The bigger exponent is the bigger number. If the exponents match, compare the front numbers. Then try 5, 6, and 7."}]);
+
+SID='p67';
+const GD=['Growth','Decay'];
+add('growth-decay','6.7','Graphing growth & decay',`
+${rule('y = a · b^(x)','','<b>a</b> = starting amount · <b>b &gt; 1</b> → <b>Growth</b> (goes up) · <b>b</b> is a fraction &lt; 1 → <b>Decay</b> (goes down)',1)}
+<div class="note b" data-b="2"><span class="on">1</span>Make a table: x = −2 to 2 &nbsp; <span class="on">2</span>Plug in each x &nbsp; <span class="on">3</span>Plot &amp; draw a smooth curve</div>
+${watch(`<div class="two" style="align-items:center">
+ <div><div class="pt b" data-b="3">y = 3<sup>x</sup> <span style="font-size:13px;color:var(--green)">Growth: 3 &gt; 1</span></div>
+ <table class="xy"><tr><th>x</th><th>y</th><th class="nt" style="background:none;border:0"></th></tr>
+ ${[[-2,fr(1,9),`3<sup>−2</sup> = ${fr(1,'3<sup>2</sup>')}`],[-1,fr(1,3),`3<sup>−1</sup> = ${fr(1,3)}`],[0,1,'3<sup>0</sup> = 1'],[1,3,'3<sup>1</sup> = 3'],[2,9,'3<sup>2</sup> = 9']].map((r,i)=>`<tr class="b" data-b="${4+i}"><td>${r[0]}</td><td>${r[1]}</td><td class="nt">${r[2]}</td></tr>`).join('')}</table></div>
+ <div class="b" data-b="9" style="text-align:center">${graph({fn:x=>3**x,pts:[[-2,1/9],[-1,1/3],[0,1],[1,3],[2,9]]})}</div></div>`)}
+${turn([
+ {n:1,q:`y = (${fr(1,3)})<sup>x</sup>: fill in the table.`,wide:true,
+  a:`<div class="two" style="align-items:center;width:100%"><div>${table([-2,-1,0,1,2],[T('{9}'),T('{3}'),T('{1}'),T('{1/3}'),T('{1/9}')])}<div style="margin-top:10px;font-size:16px">Growth or decay? ${chs(GD,'Decay')}</div></div><div style="text-align:center">${graph({fn:x=>(1/3)**x,pts:[[-2,9],[-1,3],[0,1],[1,1/3],[2,1/9]],hide:true})}<div class="why">The graph appears when your table is right.</div></div></div>`,
+  hint:'(1/3) to the −2 flips to 3 squared = 9. (1/3) to the 1 is 1/3. A fraction base means decay.'}])}
+${turn([
+ {n:2,q:'y = 4^(x)<br>'+chs(GD,'Growth'),hint:'Is 4 bigger than 1?'},
+ {n:3,q:`y = (${fr(1,4)})<sup>x</sup><br>`+chs(GD,'Decay'),hint:'Is 1/4 bigger or smaller than 1?'},
+ {n:4,q:'y = 5(0.8)^(x)<br>'+chs(GD,'Decay'),hint:'Look at b, not a. Is 0.8 bigger than 1?'},
+ {n:5,q:'y = 2(1.5)^(x)<br>'+chs(GD,'Growth'),hint:'Look at b, not a. Is 1.5 bigger than 1?'}],'Your Turn: growth or decay?')}`,[
+{s:"Lesson 6.7. Graphing exponential growth and decay."},
+{b:1,s:"Exponential functions look like y equals a times b to the x. a is the starting amount. If b is bigger than 1, it's growth, and the graph goes up. If b is a fraction less than 1, it's decay, and the graph goes down."},
+{b:2,s:"To graph one, make a table with x from negative 2 to 2, plug in each x, then plot the points and draw a smooth curve."},
+{b:3,s:"Let's graph y equals 3 to the x. 3 is bigger than 1, so this is growth."},
+{b:4,s:"When x is negative 2, 3 to the negative 2 crosses the line to become 1 over 3 squared. That's 1 ninth."},
+{b:5,s:"When x is negative 1, we get 1 third."},
+{b:6,s:"When x is 0, anything to the zero is 1."},
+{b:7,s:"When x is 1, we get 3."},
+{b:8,s:"When x is 2, 3 squared is 9."},
+{b:9,s:"Now plot the points and connect them with a smooth curve. See how it shoots up? That's growth."},
+{s:"Your turn. Fill in the table for y equals one third to the x. When your table is right, the graph will appear. Then decide: growth or decay?"},
+{s:"Finish with problems 2 through 5. Remember, only look at b, the number being raised to the x."}]);
+
+SID='p68';
+const ci=(n,q,kind,C,r,t,eq,y,hint)=>({n,q,wide:true,hint,a:`<div class="ln" style="width:100%">
+ <span>Growth or decay?</span><span>${chs(GD,kind)}</span>
+ <span>C =</span><span>${inp(C)}</span><span>r =</span><span>${inp(r)}</span><span>t =</span><span>${inp(t)}</span>
+ <span>Plug in:</span><span style="font-size:17px">${eq}</span>
+ <span>Answer:</span><span>$ ${inp(y)}</span></div>`});
+add('interest','6.8','Compound interest',`
+<div class="two">
+ <div class="cmp lin b" data-b="1"><div class="ch1" style="color:var(--green)">GROWTH</div><div class="cbig">y = C(1 <b>+</b> r)<sup>t</sup></div><div class="why">Key words: <i>interest, earns, grows, increases</i></div></div>
+ <div class="cmp dec b" data-b="2"><div class="ch1" style="color:var(--red)">DECAY</div><div class="cbig">y = C(1 <b>−</b> r)<sup>t</sup></div><div class="why">Key words: <i>depreciates, loses, decreases</i></div></div>
+</div>
+<div class="note b" data-b="3"><b>y</b> = ending amount · <b>C</b> = starting amount · <b>r</b> = rate as a decimal (% ÷ 100) · <b>t</b> = time</div>
+${watch(`<div class="b" data-b="4" style="font-size:17px;margin-bottom:6px">You deposit $500 in an account that <u>pays 4% interest</u> each year. What is the balance after 10 years?</div>
+${step(1,'Growth or decay?','"pays interest" → <b>Growth</b>: y = C(1 + r)^(t)',5)}${step(2,'Fill in what you know','C = 500, r = 4 ÷ 100 = 0.04, t = 10',6)}${step(3,'Plug in','y = 500(1 + 0.04)^10',7)}${step(4,'Calculator, then add units','y = 740.12',8)}${res('$740.12',9)}`)}
+${turn([
+ ci(1,'A car costs $33,000. It <u>depreciates</u>, losing 25% of its value every year. What is it worth after 5 years?','Decay','33000','0.25','5','y = 33000(1 − r)<sup>t</sup>','7831.05','Depreciates = decay. 25% ÷ 100 = 0.25. On a calculator: 33000 × 0.75 ^ 5. Round to 2 decimal places.'),
+ ci(2,'Charlie deposits $10,000 in an account that <u>pays 6% interest</u>. How much is in the account after 4 years?','Growth','10000','0.06','4','y = 10000(1 + r)<sup>t</sup>','12624.77','Pays interest = growth. 6% ÷ 100 = 0.06. On a calculator: 10000 × 1.06 ^ 4. Round to 2 decimal places.')])}`,[
+{s:"Lesson 6.8. Compound interest. You'll need a calculator."},
+{b:1,s:"Money that earns interest grows. Use y equals C times 1 plus r, to the t. Key words are interest, earns, grows, and increases."},
+{b:2,s:"Things that lose value decay. Use y equals C times 1 minus r, to the t. Key words are depreciates, loses, and decreases."},
+{b:3,s:"y is the ending amount. C is the starting amount. r is the rate as a decimal, so divide the percent by 100. t is the time."},
+{b:4,s:"Example. You deposit 500 dollars in an account that pays 4 percent interest each year. What's the balance after 10 years?"},
+{b:5,s:"Step 1. It pays interest, so it's growth. Use 1 plus r."},
+{b:6,s:"Step 2. Fill in what you know. C is 500. r is 4 divided by 100, which is 0.04. t is 10."},
+{b:7,s:"Step 3. Plug in. y equals 500 times 1 plus 0.04, to the 10th."},
+{b:8,s:"Step 4. Use your calculator. You get 740.12."},
+{b:9,s:"It's money, so add the dollar sign. 740 dollars and 12 cents."},
+{s:"Your turn. Try both problems. Pick growth or decay, fill in C, r, and t, then use your calculator. Round to the nearest cent, and you don't need commas."}]);
+
+SID='sum';
+add('summary','★','Unit 6 summary',`
+<div class="box watch b" data-b="1"><div class="tag">Exponent rules</div>
+ <table class="sum">
+  <tr><td><b>Product</b></td><td>Multiplying? <b>ADD</b> exponents</td><td>${T('x^2 · x^3 = x^5')}</td></tr>
+  <tr><td><b>Power</b></td><td>Power of a power? <b>MULTIPLY</b> exponents</td><td>${T('(x^2)^3 = x^6')}</td></tr>
+  <tr><td><b>Quotient</b></td><td>Dividing? <b>SUBTRACT</b> (top − bottom)</td><td>${fr(T('x^5'),T('x^2'))} = ${T('x^3')}</td></tr>
+  <tr><td><b>Zero</b></td><td>Anything to the 0 is <b>1</b></td><td>${T('(5x)^0 = 1')}</td></tr>
+  <tr><td><b>Negative</b></td><td>Cross the line, <b>change the sign</b></td><td>${T('x^−2')} = ${fr(1,T('x^2'))}</td></tr>
+ </table>
+ <div class="note"><b>Order:</b> ( ) with a power first → multiply / divide → clean up zeros &amp; negatives</div></div>
+<div class="two">
+ <div class="cmp exp b" data-b="2" style="text-align:left"><div class="ch1">Linear vs. exponential</div><p><b>Linear:</b> add the same amount → straight line<br><b>Exponential:</b> multiply by the same amount → curve<br><b>Neither:</b> no repeating pattern</p></div>
+ <div class="cmp exp b" data-b="3" style="text-align:left"><div class="ch1">Scientific notation</div><p>a × 10<sup>b</sup> (a is 1 to 10)<br><b>Big</b> number → <b>+</b> exponent: 47,300 = ${T('4.73 × 10^4')}<br><b>Tiny</b> number → <b>−</b> exponent: 0.0037 = ${T('3.7 × 10^−3')}</p></div>
+ <div class="cmp exp b" data-b="4" style="text-align:left"><div class="ch1">Growth &amp; decay graphs</div><p>y = a · b<sup>x</sup><br><b>b &gt; 1</b> → growth (goes up)<br><b>b &lt; 1</b> (fraction) → decay (goes down)</p></div>
+ <div class="cmp exp b" data-b="5" style="text-align:left"><div class="ch1">Compound interest</div><p><b>Growth:</b> y = C(1 + r)<sup>t</sup> (interest, earns)<br><b>Decay:</b> y = C(1 − r)<sup>t</sup> (depreciates, loses)<br><b>r</b> = % ÷ 100, so 4% = 0.04</p></div>
+</div>`,[
+{s:"Here's a quick summary of Unit 6."},
+{b:1,s:"The five exponent rules. Multiplying, add the exponents. Power of a power, multiply. Dividing, subtract. Anything to the zero is 1. And for negative exponents, cross the line and change the sign."},
+{s:"Work in this order: parentheses with a power first, then multiply or divide, then clean up any zeros and negatives."},
+{b:2,s:"Linear functions add the same amount and make a straight line. Exponential functions multiply by the same amount and make a curve."},
+{b:3,s:"Scientific notation. Big numbers get a positive exponent. Tiny numbers get a negative exponent."},
+{b:4,s:"For y equals a times b to the x: if b is bigger than 1, it's growth. If b is a fraction less than 1, it's decay."},
+{b:5,s:"For compound interest, use 1 plus r for growth, and 1 minus r for decay. Always change the percent to a decimal by dividing by 100."},
+{s:"That's Unit 6. Press Next to finish and send your score."}]);
+
+SID='done';
+add('finish','✓','Finish & send your score',`
+<p style="font-size:18px;margin-top:0">Nice work! Type your name, then copy your summary and send it to your teacher (email or Google Classroom).</p>
+<label style="display:block;font-weight:600;margin-bottom:4px" for="nm">Your name</label>
+<input id="nm" class="name" autocomplete="name">
+<table class="sum" id="sumT"></table>
+<div class="ctl"><button type="button" class="btn pri" id="copyB">Copy my summary</button><span class="fb" id="copyM" role="status"></span></div>
+<textarea class="copy" id="copyT" readonly aria-label="Summary text"></textarea>
+<p style="margin-top:18px"><button type="button" class="lnk" id="resetB">Start over (clear my answers)</button></p>`,[
+{s:"You made it to the end of Unit 6. Type your name, then press Copy my summary, and send it to your teacher."}]);
+
+/* ---------- state ---------- */
+const KEY='u6-exponents-notes-v1';
+let st={p:{},v:{},seen:{},name:''};
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.p)st=Object.assign(st,s)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+
+/* ---------- checking ---------- */
+const norm=v=>String(v).replace(/[−–—]/g,'-').replace(/[\s,$]/g,'').toLowerCase();
+const isNum=v=>/^-?\d*\.?\d+$/.test(v);
+function right(el){const g=norm(el.value);if(!g)return false;
+  return el.dataset.a.split('|').some(a=>{a=norm(a);return g===a||(isNum(g)&&isNum(a)&&Math.abs(+g-+a)<1e-9)})}
+function solved(pr,how){const id=pr.dataset.id,p=st.p[id]||(st.p[id]={t:0});
+  if(!p.done){p.done=how;p.first=p.t===0&&how==='ok'}
+  pr.classList.add('ok');pr.querySelector('.show').hidden=true;
+  pr.querySelectorAll('.keyonly').forEach(k=>k.classList.add('on'));save();score()}
+function check(pr){
+  const ins=[...pr.querySelectorAll('.in')],groups=[...pr.querySelectorAll('.chs')];
+  const id=pr.dataset.id,p=st.p[id]||(st.p[id]={t:0});
+  let all=true,blank=false;
+  ins.forEach(i=>{const r=right(i);if(!i.value.trim())blank=true;i.classList.toggle('good',r);i.classList.toggle('wrong',!r&&!!i.value.trim());if(!r)all=false});
+  groups.forEach(g=>{const s=g.querySelector('.ch.sel');if(!s){all=false;blank=true;return}const r=s.dataset.v===g.dataset.ok;s.classList.toggle('good',r);s.classList.toggle('wrong',!r);if(!r)all=false});
+  const fb=pr.querySelector('.fb');
+  if(all){fb.className='fb good';fb.textContent=p.done==='shown'?'✓ That matches.':['✓ Correct!','✓ Nice work!','✓ You got it!'][Math.floor(Math.random()*3)];solved(pr,'ok');return}
+  if(blank&&!ins.some(i=>i.value.trim())&&!groups.some(g=>g.querySelector('.sel'))){fb.className='fb bad';fb.textContent='Fill in your answer first.';return}
+  p.t++;save();
+  fb.className='fb bad';fb.textContent=(blank?'Some parts are still empty. ':'Not quite. ')+'Hint: '+pr.dataset.hint;
+  pr.classList.remove('shake');void pr.offsetWidth;pr.classList.add('shake');
+  if(p.t>=2)pr.querySelector('.show').hidden=false;
+}
+function showAns(pr){
+  pr.querySelectorAll('.in').forEach(i=>{i.value=i.dataset.a.split('|')[0];i.classList.add('good');i.classList.remove('wrong');st.v[pr.dataset.id+'#'+i.dataset.k]=i.value});
+  pr.querySelectorAll('.chs').forEach(g=>{g.querySelectorAll('.ch').forEach(c=>{c.classList.toggle('sel',c.dataset.v===g.dataset.ok);c.classList.toggle('good',c.dataset.v===g.dataset.ok);c.classList.remove('wrong')})});
+  const fb=pr.querySelector('.fb');fb.className='fb';fb.textContent='Here is the answer. Read the hint and see why: '+pr.dataset.hint;
+  solved(pr,'shown')}
+
+/* ---------- score ---------- */
+const allIds=[];
+function score(){const done=allIds.filter(id=>st.p[id]&&st.p[id].done).length;
+  document.getElementById('score').textContent=`Solved ${done} / ${allIds.length}`;renderNav()}
+
+/* ---------- narration ---------- */
+let idx=0,bi=0,playing=false,run=0,voice=null;
+const synth='speechSynthesis' in window?window.speechSynthesis:null;
+function pickVoice(){if(!synth)return;const vs=synth.getVoices().filter(v=>/^en/i.test(v.lang));
+  const pref=[/Google US English/,/Samantha/,/Aria/,/Jenny/,/Natural/,/en-US/];
+  for(const p of pref){const v=vs.find(v=>p.test(v.name)||p.test(v.lang));if(v){voice=v;return}}voice=vs[0]||null}
+if(synth){pickVoice();synth.onvoiceschanged=pickVoice}
+const cap=document.getElementById('cap'),playB=document.getElementById('playB'),barI=document.getElementById('barI');
+function reveal(n){document.querySelectorAll('#main .b').forEach(e=>{if(+e.dataset.b<=n)e.classList.remove('pend')});
+  const s=S[idx];st.seen[s.id]=Math.max(st.seen[s.id]||0,n);save()}
+function setBar(){const s=S[idx];barI.style.width=(Math.min(bi,s.beats.length)/s.beats.length*100)+'%'}
+function maxB(){return Math.max(0,...[...document.querySelectorAll('#main .b')].map(e=>+e.dataset.b))}
+function showBeat(){const s=S[idx],b=s.beats[bi];if(!b)return;
+  let need=0;for(let i=0;i<=bi;i++)if(s.beats[i].b)need=Math.max(need,s.beats[i].b);reveal(need);
+  cap.textContent=b.s;setBar();
+  const el=document.querySelector(`#main .b[data-b="${b.b}"]`);if(b.b&&el)el.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}
+function speak(){const s=S[idx];if(bi>=s.beats.length){stop();bi=s.beats.length;setBar();reveal(maxB());cap.textContent='Done. Try Your Turn, or press Next.';return}
+  showBeat();
+  if(!synth){return}
+  const my=++run,u=new SpeechSynthesisUtterance(s.beats[bi].s);u.rate=+document.getElementById('spd').value;if(voice)u.voice=voice;u.lang='en-US';
+  u.onend=()=>{if(my!==run||!playing)return;bi++;setTimeout(()=>{if(my===run&&playing)speak()},350)};
+  u.onerror=()=>{if(my===run){playing=false;setPlay()}};
+  synth.speak(u)}
+function setPlay(){playB.textContent=playing?'❚❚':'▶';playB.setAttribute('aria-label',playing?'Pause narration':'Play narration')}
+function play(){if(!synth){cap.textContent='Sound is not available in this browser. Use ⏭ to step through and read along.';return}
+  if(bi>=S[idx].beats.length)bi=0;playing=true;setPlay();synth.cancel();speak()}
+function stop(){playing=false;run++;if(synth)synth.cancel();setPlay()}
+playB.onclick=()=>playing?stop():play();
+document.getElementById('nextB').onclick=()=>{const was=playing;stop();bi=Math.min(bi+(cap.dataset.started?1:0),S[idx].beats.length);cap.dataset.started=1;if(was){play()}else if(bi<S[idx].beats.length)showBeat();else speak()};
+document.getElementById('prevB').onclick=()=>{const was=playing;stop();bi=Math.max(0,bi-1);cap.dataset.started=1;if(was)play();else showBeat()};
+document.getElementById('allB').onclick=()=>{stop();reveal(maxB());bi=S[idx].beats.length;setBar();cap.textContent='All steps shown. Press ▶ to hear it from the start.'};
+document.getElementById('spd').onchange=()=>{if(playing){stop();play()}};
+
+/* ---------- render ---------- */
+const main=document.getElementById('main'),nav=document.getElementById('nav');
+S.forEach(s=>{const tmp=document.createElement('div');tmp.innerHTML=s.html;tmp.querySelectorAll('.prob').forEach(p=>allIds.push(p.dataset.id));s.ids=[...tmp.querySelectorAll('.prob')].map(p=>p.dataset.id)});
+function renderNav(){nav.innerHTML=S.map((s,i)=>{const done=s.ids.length&&s.ids.every(id=>st.p[id]&&st.p[id].done);
+  return `<button type="button" data-i="${i}" aria-current="${i===idx}">${NAV[s.id]}${done?'<span class="dot" aria-label="done"></span>':''}</button>`}).join('');
+  const cur=nav.querySelector('[aria-current=true]');if(cur)cur.scrollIntoView({inline:'nearest',block:'nearest'})}
+nav.onclick=e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i)};
+function go(i,push=true){stop();idx=Math.max(0,Math.min(S.length-1,i));bi=0;delete cap.dataset.started;const s=S[idx];
+  main.innerHTML=`<div class="slide"><div class="sh"><span class="code">${s.code}</span><h2>${s.title}</h2></div>${s.html}
+   <div class="pager"><button type="button" class="btn" id="pv" ${idx?'':'disabled'}>← Back</button><button type="button" class="btn pri" id="nx" ${idx<S.length-1?'':'disabled'}>Next →</button></div></div>`;
+  const seen=st.seen[s.id]||0;main.querySelectorAll('.b').forEach(e=>{if(+e.dataset.b>seen)e.classList.add('pend')});
+  // restore answers
+  main.querySelectorAll('.prob').forEach(pr=>{const id=pr.dataset.id;pr.querySelectorAll('.in').forEach((inEl,k)=>{inEl.dataset.k=k;const v=st.v[id+'#'+k];if(v!=null)inEl.value=v});
+    pr.querySelectorAll('.chs').forEach((g,k)=>{const v=st.v[id+'@'+k];if(v!=null)g.querySelectorAll('.ch').forEach(c=>c.classList.toggle('sel',c.dataset.v===v))});
+    const p=st.p[id];if(p&&p.done){pr.classList.add('ok');pr.querySelectorAll('.in').forEach(i=>i.classList.add('good'));pr.querySelectorAll('.ch.sel').forEach(c=>c.classList.add('good'));pr.querySelectorAll('.keyonly').forEach(k=>k.classList.add('on'));const fb=pr.querySelector('.fb');fb.className='fb good';fb.textContent=p.done==='shown'?'Answer shown':'✓ Correct!'}
+    else if(p&&p.t>=2)pr.querySelector('.show').hidden=false});
+  document.getElementById('pv').onclick=()=>go(idx-1);document.getElementById('nx').onclick=()=>go(idx+1);
+  cap.textContent=s.beats.length?'Press ▶ to hear this page read to you.':'';setBar();
+  if(s.id==='finish')finish();
+  if(push){try{history.replaceState(null,'','#'+s.id)}catch(e){}}
+  window.scrollTo(0,0);renderNav()}
+
+main.addEventListener('click',e=>{const pr=e.target.closest('.prob');if(!pr)return;
+  if(e.target.closest('.chk'))return check(pr);
+  if(e.target.closest('.show'))return showAns(pr);
+  const c=e.target.closest('.ch');if(c){const g=c.closest('.chs');g.querySelectorAll('.ch').forEach(x=>x.classList.remove('sel','good','wrong'));c.classList.add('sel');
+    const k=[...pr.querySelectorAll('.chs')].indexOf(g);st.v[pr.dataset.id+'@'+k]=c.dataset.v;save();
+    if(!pr.querySelector('.in'))check(pr)}});
+main.addEventListener('input',e=>{const i=e.target.closest('.in');if(!i)return;const pr=i.closest('.prob');i.classList.remove('good','wrong');st.v[pr.dataset.id+'#'+i.dataset.k]=i.value;save()});
+main.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.closest('.in')){const pr=e.target.closest('.prob');check(pr)}});
+
+/* ---------- finish page ---------- */
+function summaryText(){const lines=[`Unit 6 Exponents: narrated notes`,`Name: ${st.name||'(no name)'}`];let tot=0,tf=0,ts=0;
+  S.forEach(s=>{if(!s.ids.length)return;const d=s.ids.filter(id=>st.p[id]&&st.p[id].done==='ok').length,f=s.ids.filter(id=>st.p[id]&&st.p[id].first).length,sh=s.ids.filter(id=>st.p[id]&&st.p[id].done==='shown').length;
+    tot+=d;tf+=f;ts+=sh;lines.push(`${s.code} ${s.title}: ${d}/${s.ids.length} solved (${f} first try${sh?`, ${sh} answer shown`:''})`)});
+  lines.splice(2,0,`Total: ${tot}/${allIds.length} solved, ${tf} on the first try, ${ts} answers shown`);return lines.join('\n')}
+function finish(){const nm=document.getElementById('nm');nm.value=st.name||'';
+  const draw=()=>{const t=document.getElementById('sumT');
+    t.innerHTML='<tr><th>Lesson</th><th>Solved</th><th>First try</th></tr>'+S.filter(s=>s.ids.length).map(s=>{const d=s.ids.filter(id=>st.p[id]&&st.p[id].done==='ok').length,f=s.ids.filter(id=>st.p[id]&&st.p[id].first).length;
+      return `<tr><td>${s.code} ${s.title}</td><td>${d} / ${s.ids.length}</td><td>${f}</td></tr>`}).join('');
+    document.getElementById('copyT').value=summaryText()};
+  draw();nm.oninput=()=>{st.name=nm.value;save();draw()};
+  document.getElementById('copyB').onclick=()=>{const txt=summaryText(),m=document.getElementById('copyM');
+    const fall=()=>{const ta=document.getElementById('copyT');ta.focus();ta.select();m.className='fb';m.textContent='Select the text below and copy it.'};
+    try{navigator.clipboard.writeText(txt).then(()=>{m.className='fb good';m.textContent='✓ Copied! Paste it into an email or Google Classroom.'},fall)}catch(e){fall()}};
+  let arm=false;document.getElementById('resetB').onclick=e=>{if(!arm){arm=true;e.target.textContent='Tap again to erase all answers';return}
+    st={p:{},v:{},seen:{},name:''};save();score();go(0)}}
+
+const start=S.findIndex(s=>'#'+s.id===location.hash);
+score();go(start<0?0:start,false);
+addEventListener('hashchange',()=>{const i=S.findIndex(s=>'#'+s.id===location.hash);if(i>=0&&i!==idx)go(i,false)});
+addEventListener('keydown',e=>{if(e.target.closest('input,textarea,select'))return;if(e.key==='ArrowRight')go(idx+1);if(e.key==='ArrowLeft')go(idx-1)});
+}
+</script>
+</body>
+</html>
