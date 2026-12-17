@@ -255,15 +255,16 @@ const MORE=[
  // 6.3 negative
  [{q:'5^−2',s:[['Cross the line, change the sign',fr(1,'5^2')],['Work it out',fr(1,25)]],a:fr(1,25)},
   {q:fr('6x^3','x^8'),s:[['Quotient rule (top − bottom)','6x^(3 − 8) = 6x^−5'],['Cross the line (6 stays)',fr(6,'x^5')]],a:fr(6,'x^5')}],
- // 6.6 scientific notation
- [{q:'2,080,000 → scientific',s:[['Move the decimal to get a number from 1 to 10','2.08'],['Count the moves','6 places'],['Big number, so the exponent is positive','2.08 × 10^6']],a:'2.08 × 10^6'},
-  {q:'8.1 × 10^−4 → normal',s:[['Negative exponent: make it tiny','Move the decimal left 4'],['Fill empty spots with zeros','0.00081']],a:'0.00081'}],
  // 6.7 growth & decay graphs
  [{q:'y = 2^(x)',s:[['x = −2','2^−2 = '+fr(1,'2^2')+' = '+fr(1,4)],['x = −1','2^−1 = '+fr(1,2)],['x = 0','2^0 = 1'],['x = 1','2^1 = 2'],['x = 2','2^2 = 4'],['Growth or decay?','b = 2, and 2 &gt; 1 → <b>Growth</b>']],a:'Growth',x:`<div style="margin-top:8px">${graph({fn:x=>2**x,pts:[[-2,.25],[-1,.5],[0,1],[1,2],[2,4]],w:180,h:180})}</div>`},
   {q:`y = (${fr(1,2)})^(x)`,s:[['x = −2',`(${fr(1,2)})^−2 = 2^2 = 4`],['x = −1',`(${fr(1,2)})^−1 = 2`],['x = 0',`(${fr(1,2)})^0 = 1`],['x = 1',fr(1,2)],['x = 2',fr(1,4)],['Growth or decay?',`b = ${fr(1,2)}, a fraction less than 1 → <b>Decay</b>`]],a:'Decay',x:`<div style="margin-top:8px">${graph({fn:x=>.5**x,pts:[[-2,4],[-1,2],[0,1],[1,.5],[2,.25]],w:180,h:180})}</div>`}],
  // 6.8 compound interest
  [{q:'You put $2,000 in a savings account that <u>earns 5% interest</u> each year. How much is there after 6 years?',s:[['Growth or decay?','"earns interest" → <b>Growth</b>: y = C(1 + r)^(t)'],['Fill in what you know','C = 2000, r = 5 ÷ 100 = 0.05, t = 6'],['Plug in','y = 2000(1 + 0.05)^6'],['Calculator, then round to the cent','2000 × 1.05 ^ 6 = 2680.19']],a:'$2,680.19'},
-  {q:'A new phone costs $800. It <u>loses 15%</u> of its value each year. What is it worth after 3 years?',s:[['Growth or decay?','"loses" → <b>Decay</b>: y = C(1 − r)^(t)'],['Fill in what you know','C = 800, r = 15 ÷ 100 = 0.15, t = 3'],['Plug in','y = 800(1 − 0.15)^3'],['Calculator, then round to the cent','800 × 0.85 ^ 3 = 491.30']],a:'$491.30'}]];
+  {q:'A new phone costs $800. It <u>loses 15%</u> of its value each year. What is it worth after 3 years?',s:[['Growth or decay?','"loses" → <b>Decay</b>: y = C(1 − r)^(t)'],['Fill in what you know','C = 800, r = 15 ÷ 100 = 0.15, t = 3'],['Plug in','y = 800(1 − 0.15)^3'],['Calculator, then round to the cent','800 × 0.85 ^ 3 = 491.30']],a:'$491.30'}],
+ // 6.9 scientific notation
+ [{q:'2,080,000 → scientific',s:[['Move the decimal to get a number from 1 to 10','2.08'],['Count the moves','6 places'],['Big number, so the exponent is positive','2.08 × 10^6']],a:'2.08 × 10^6'},
+  {q:'8.1 × 10^−4 → normal',s:[['Negative exponent: make it tiny','Move the decimal left 4'],['Fill empty spots with zeros','0.00081']],a:'0.00081'}]
+];
 let WI=0;
 const more=exs=>!exs||!exs.length?'':`<div class="more"><button type="button" class="btn moreB" aria-expanded="false">➕ Need more examples? Show ${exs.length} more</button>
  <div class="moreL" hidden><div class="why" style="text-align:left">Try each step in your notes packet first, then press <b>Next step</b> to check yourself.</div>
@@ -291,7 +292,7 @@ const table=(xs,ys,notes)=>`<table class="xy"><tr><th>x</th><th>y</th>${notes?'<
 
 /* ---------- slides ---------- */
 const S=[];
-const NAV={start:'Start',product:'6.1 Product rule','power-zero':'6.1 Power & zero',mixed:'6.2 Mixed practice',quotient:'6.3 Quotient rule',negative:'6.3 Negative rule','linear-exp':'6.6 Linear vs. exp.','sci-notation':'6.6 Sci. notation','growth-decay':'6.7 Growth & decay',interest:'6.8 Interest',summary:'Summary',finish:'Finish'};
+const NAV={start:'Start',product:'6.1 Product rule','power-zero':'6.1 Power & zero',mixed:'6.2 Mixed practice',quotient:'6.3 Quotient rule',negative:'6.3 Negative rule','linear-exp':'6.6 Linear vs. exp.','sci-notation':'6.9 Sci. notation','growth-decay':'6.7 Growth & decay',interest:'6.8 Interest',summary:'Summary',finish:'Finish'};
 const add=(id,code,title,html,beats)=>S.push({id,code,title,html,beats});
 
 SID='start';
@@ -468,35 +469,6 @@ ${turn([
 {b:3,s:"If there's no repeating pattern, or the graph is some other shape, it's neither."},
 {s:"Your turn. For each table or graph, tap Linear, Exponential, or Neither. You'll find out right away if you're right."}]);
 
-SID='p66b';
-add('sci-notation','6.6','Scientific notation',`
-${rule('A short way to write HUGE and tiny numbers.','a × 10^(b)','<b>a</b> is between 1 and 10 · <b>Big</b> number → <b>b</b> is positive · <b>Tiny</b> number (0.00…) → <b>b</b> is negative',1)}
-${watch(`<div class="two">
- <div><div style="font-weight:600;color:var(--navy)">Normal → scientific</div>
-  <div class="b" data-b="2"><div style="font-size:19px">47,300 → <b>${T('4.73 × 10^4')}</b></div><div class="why" style="text-align:left">Move the decimal 4 places to get 4.73. Big number, so +4.</div></div>
-  <div class="b" data-b="3"><div style="font-size:19px;margin-top:8px">0.0037 → <b>${T('3.7 × 10^−3')}</b></div><div class="why" style="text-align:left">Move the decimal 3 places to get 3.7. Tiny number, so −3.</div></div></div>
- <div><div style="font-weight:600;color:var(--navy)">Scientific → normal</div>
-  <div class="b" data-b="4"><div style="font-size:19px">${T('2.5 × 10^3')} → <b>2,500</b></div><div class="why" style="text-align:left">Positive exponent: move right 3 (make it big).</div></div>
-  <div class="b" data-b="5"><div style="font-size:19px;margin-top:8px">${T('1.2 × 10^−7')} → <b>0.00000012</b></div><div class="why" style="text-align:left">Negative exponent: move left 7 (make it tiny).</div></div></div></div>`)}
-${turn([
- {n:1,q:'140,000 → scientific',a:T('{1.4} × 10^{5}'),hint:'Move the decimal until you get 1.4. Count the moves. Big number, so positive.'},
- {n:2,q:'0.000067 → scientific',a:T('{6.7} × 10^{-5}'),hint:'Move the decimal until you get 6.7. Count the moves. Tiny number, so negative.'},
- {n:3,q:'3.2 × 10^4 → normal',a:T('{32000}'),hint:'Positive 4: move the decimal 4 places to the right. Fill empty spots with zeros.'},
- {n:4,q:'5.1 × 10^−3 → normal',a:T('{0.0051}'),hint:'Negative 3: move the decimal 3 places to the left.'}])}
-<div class="note b" data-b="6"><b>Comparing?</b> Look at the exponent first: bigger exponent = bigger number. Same exponent? Compare the front numbers.</div>
-${turn([
- {n:5,q:'3.7 × 10^5 ___ 8.5 × 10^4<br>'+chs(['<','>'],'>'),hint:'Compare exponents first: 5 vs. 4.'},
- {n:6,q:'9.5 × 10^4 ___ 3.7 × 10^4<br>'+chs(['<','>'],'>'),hint:'Same exponent, so compare 9.5 and 3.7.'},
- {n:7,q:'5 × 10^−1 ___ 3.7 × 10^0<br>'+chs(['<','>'],'<'),hint:'Compare exponents: −1 vs. 0. Which is bigger?'}],'Your Turn: compare')}`,[
-{s:"Still lesson 6.6. Scientific notation. It's a short way to write really big and really tiny numbers."},
-{b:1,s:"It looks like a, times 10 to the b. The a has to be between 1 and 10. For a big number, b is positive. For a tiny number, b is negative."},
-{b:2,s:"47,300. Move the decimal 4 places to get 4.73. It's a big number, so the exponent is positive 4."},
-{b:3,s:"0.0037. Move the decimal 3 places to get 3.7. It's a tiny number, so the exponent is negative 3."},
-{b:4,s:"Going back to a normal number: 2.5 times 10 to the 3rd. The exponent is positive, so move the decimal 3 places right. 2,500."},
-{b:5,s:"1.2 times 10 to the negative 7. The exponent is negative, so move the decimal 7 places left. That's a tiny number."},
-{s:"Your turn. Try problems 1 through 4. You don't need commas."},
-{b:6,s:"To compare numbers in scientific notation, look at the exponent first. The bigger exponent is the bigger number. If the exponents match, compare the front numbers. Then try 5, 6, and 7."}]);
-
 SID='p67';
 const GD=['Growth','Decay'];
 add('growth-decay','6.7','Graphing growth & decay',`
@@ -558,6 +530,35 @@ ${turn([
 {b:9,s:"It's money, so add the dollar sign. 740 dollars and 12 cents."},
 {s:"Your turn. Try both problems. Pick growth or decay, fill in C, r, and t, then use your calculator. Round to the nearest cent, and you don't need commas."}]);
 
+SID='p66b';
+add('sci-notation','6.9','Scientific notation',`
+${rule('A short way to write HUGE and tiny numbers.','a × 10^(b)','<b>a</b> is between 1 and 10 · <b>Big</b> number → <b>b</b> is positive · <b>Tiny</b> number (0.00…) → <b>b</b> is negative',1)}
+${watch(`<div class="two">
+ <div><div style="font-weight:600;color:var(--navy)">Normal → scientific</div>
+  <div class="b" data-b="2"><div style="font-size:19px">47,300 → <b>${T('4.73 × 10^4')}</b></div><div class="why" style="text-align:left">Move the decimal 4 places to get 4.73. Big number, so +4.</div></div>
+  <div class="b" data-b="3"><div style="font-size:19px;margin-top:8px">0.0037 → <b>${T('3.7 × 10^−3')}</b></div><div class="why" style="text-align:left">Move the decimal 3 places to get 3.7. Tiny number, so −3.</div></div></div>
+ <div><div style="font-weight:600;color:var(--navy)">Scientific → normal</div>
+  <div class="b" data-b="4"><div style="font-size:19px">${T('2.5 × 10^3')} → <b>2,500</b></div><div class="why" style="text-align:left">Positive exponent: move right 3 (make it big).</div></div>
+  <div class="b" data-b="5"><div style="font-size:19px;margin-top:8px">${T('1.2 × 10^−7')} → <b>0.00000012</b></div><div class="why" style="text-align:left">Negative exponent: move left 7 (make it tiny).</div></div></div></div>`)}
+${turn([
+ {n:1,q:'140,000 → scientific',a:T('{1.4} × 10^{5}'),hint:'Move the decimal until you get 1.4. Count the moves. Big number, so positive.'},
+ {n:2,q:'0.000067 → scientific',a:T('{6.7} × 10^{-5}'),hint:'Move the decimal until you get 6.7. Count the moves. Tiny number, so negative.'},
+ {n:3,q:'3.2 × 10^4 → normal',a:T('{32000}'),hint:'Positive 4: move the decimal 4 places to the right. Fill empty spots with zeros.'},
+ {n:4,q:'5.1 × 10^−3 → normal',a:T('{0.0051}'),hint:'Negative 3: move the decimal 3 places to the left.'}])}
+<div class="note b" data-b="6"><b>Comparing?</b> Look at the exponent first: bigger exponent = bigger number. Same exponent? Compare the front numbers.</div>
+${turn([
+ {n:5,q:'3.7 × 10^5 ___ 8.5 × 10^4<br>'+chs(['<','>'],'>'),hint:'Compare exponents first: 5 vs. 4.'},
+ {n:6,q:'9.5 × 10^4 ___ 3.7 × 10^4<br>'+chs(['<','>'],'>'),hint:'Same exponent, so compare 9.5 and 3.7.'},
+ {n:7,q:'5 × 10^−1 ___ 3.7 × 10^0<br>'+chs(['<','>'],'<'),hint:'Compare exponents: −1 vs. 0. Which is bigger?'}],'Your Turn: compare')}`,[
+{s:"Lesson 6.9. Scientific notation. It's a short way to write really big and really tiny numbers."},
+{b:1,s:"It looks like a, times 10 to the b. The a has to be between 1 and 10. For a big number, b is positive. For a tiny number, b is negative."},
+{b:2,s:"47,300. Move the decimal 4 places to get 4.73. It's a big number, so the exponent is positive 4."},
+{b:3,s:"0.0037. Move the decimal 3 places to get 3.7. It's a tiny number, so the exponent is negative 3."},
+{b:4,s:"Going back to a normal number: 2.5 times 10 to the 3rd. The exponent is positive, so move the decimal 3 places right. 2,500."},
+{b:5,s:"1.2 times 10 to the negative 7. The exponent is negative, so move the decimal 7 places left. That's a tiny number."},
+{s:"Your turn. Try problems 1 through 4. You don't need commas."},
+{b:6,s:"To compare numbers in scientific notation, look at the exponent first. The bigger exponent is the bigger number. If the exponents match, compare the front numbers. Then try 5, 6, and 7."}]);
+
 SID='sum';
 add('summary','★','Unit 6 summary',`
 <div class="box watch b" data-b="1"><div class="tag">Exponent rules</div>
@@ -571,17 +572,17 @@ add('summary','★','Unit 6 summary',`
  <div class="note"><b>Order:</b> ( ) with a power first → multiply / divide → clean up zeros &amp; negatives</div></div>
 <div class="two">
  <div class="cmp exp b" data-b="2" style="text-align:left"><div class="ch1">Linear vs. exponential</div><p><b>Linear:</b> add the same amount → straight line<br><b>Exponential:</b> multiply by the same amount → curve<br><b>Neither:</b> no repeating pattern</p></div>
- <div class="cmp exp b" data-b="3" style="text-align:left"><div class="ch1">Scientific notation</div><p>a × 10<sup>b</sup> (a is 1 to 10)<br><b>Big</b> number → <b>+</b> exponent: 47,300 = ${T('4.73 × 10^4')}<br><b>Tiny</b> number → <b>−</b> exponent: 0.0037 = ${T('3.7 × 10^−3')}</p></div>
- <div class="cmp exp b" data-b="4" style="text-align:left"><div class="ch1">Growth &amp; decay graphs</div><p>y = a · b<sup>x</sup><br><b>b &gt; 1</b> → growth (goes up)<br><b>b &lt; 1</b> (fraction) → decay (goes down)</p></div>
- <div class="cmp exp b" data-b="5" style="text-align:left"><div class="ch1">Compound interest</div><p><b>Growth:</b> y = C(1 + r)<sup>t</sup> (interest, earns)<br><b>Decay:</b> y = C(1 − r)<sup>t</sup> (depreciates, loses)<br><b>r</b> = % ÷ 100, so 4% = 0.04</p></div>
+ <div class="cmp exp b" data-b="3" style="text-align:left"><div class="ch1">Growth &amp; decay graphs</div><p>y = a · b<sup>x</sup><br><b>b &gt; 1</b> → growth (goes up)<br><b>b &lt; 1</b> (fraction) → decay (goes down)</p></div>
+ <div class="cmp exp b" data-b="4" style="text-align:left"><div class="ch1">Compound interest</div><p><b>Growth:</b> y = C(1 + r)<sup>t</sup> (interest, earns)<br><b>Decay:</b> y = C(1 − r)<sup>t</sup> (depreciates, loses)<br><b>r</b> = % ÷ 100, so 4% = 0.04</p></div>
+ <div class="cmp exp b" data-b="5" style="text-align:left"><div class="ch1">Scientific notation</div><p>a × 10<sup>b</sup> (a is 1 to 10)<br><b>Big</b> number → <b>+</b> exponent: 47,300 = ${T('4.73 × 10^4')}<br><b>Tiny</b> number → <b>−</b> exponent: 0.0037 = ${T('3.7 × 10^−3')}</p></div>
 </div>`,[
 {s:"Here's a quick summary of Unit 6."},
 {b:1,s:"The five exponent rules. Multiplying, add the exponents. Power of a power, multiply. Dividing, subtract. Anything to the zero is 1. And for negative exponents, cross the line and change the sign."},
 {s:"Work in this order: parentheses with a power first, then multiply or divide, then clean up any zeros and negatives."},
 {b:2,s:"Linear functions add the same amount and make a straight line. Exponential functions multiply by the same amount and make a curve."},
-{b:3,s:"Scientific notation. Big numbers get a positive exponent. Tiny numbers get a negative exponent."},
-{b:4,s:"For y equals a times b to the x: if b is bigger than 1, it's growth. If b is a fraction less than 1, it's decay."},
-{b:5,s:"For compound interest, use 1 plus r for growth, and 1 minus r for decay. Always change the percent to a decimal by dividing by 100."},
+{b:3,s:"For y equals a times b to the x: if b is bigger than 1, it's growth. If b is a fraction less than 1, it's decay."},
+{b:4,s:"For compound interest, use 1 plus r for growth, and 1 minus r for decay. Always change the percent to a decimal by dividing by 100."},
+{b:5,s:"Scientific notation. Big numbers get a positive exponent. Tiny numbers get a negative exponent."},
 {s:"That's Unit 6. Press Next to finish and send your score."}]);
 
 SID='done';

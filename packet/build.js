@@ -89,12 +89,13 @@ pages.push(`
       <tr><td>6.3</td><td>Quotient &amp; Negative Rules</td><td>p. 5</td></tr>
       <tr class="dim"><td>6.4</td><td>Review</td><td></td></tr>
       <tr class="star"><td>6.5</td><td>Unit 6 Quiz</td><td></td></tr>
-      <tr><td>6.6</td><td>Linear vs. Exponential &amp; Scientific Notation</td><td>p. 7</td></tr>
-      <tr><td>6.7</td><td>Graphing Growth &amp; Decay</td><td>p. 9</td></tr>
-      <tr><td>6.8</td><td>Compound Interest</td><td>p. 10</td></tr>
+      <tr><td>6.6</td><td>Linear vs. Exponential</td><td>p. 7</td></tr>
+      <tr><td>6.7</td><td>Graphing Growth &amp; Decay</td><td>p. 8</td></tr>
+      <tr><td>6.8</td><td>Compound Interest</td><td>p. 9</td></tr>
+      <tr><td>6.9</td><td>Scientific Notation</td><td>p. 10</td></tr>
       <tr><td>★</td><td>Unit 6 Summary</td><td>p. 11</td></tr>
-      <tr class="dim"><td>6.9</td><td>Review</td><td></td></tr>
-      <tr class="star"><td>6.10</td><td>Unit 6 Test</td><td></td></tr>
+      <tr class="dim"><td>6.10</td><td>Review</td><td></td></tr>
+      <tr class="star"><td>6.11</td><td>Unit 6 Test</td><td></td></tr>
     </table>
   </div>
   <div>
@@ -290,44 +291,6 @@ ${header('6.6', 'Linear vs. Exponential')}
 </div></div>
 `);
 
-// 6.6 scientific notation
-pages.push(`
-${header('6.6', 'Scientific Notation')}
-${rule('A short way to write HUGE and tiny numbers.', 'a × 10<sup>b</sup>',
-  `<div class="sn-rules"><span><b>a</b> is between 1 and 10</span><span><b>Big</b> number &rarr; <b>b</b> is positive</span><span><b>Tiny</b> number (0.00…) &rarr; <b>b</b> is negative</span></div>`)}
-${watch(`
-  <div class="vs2">
-    <div>
-      <div class="mini-h">Normal &rarr; Scientific</div>
-      <div class="conv">47,300 &nbsp;&rarr;&nbsp; <b>4.73 × 10<sup>4</sup></b></div>
-      <div class="mini">Move the decimal 4 places to get 4.73. Big number, so +4.</div>
-      <div class="conv">0.0037 &nbsp;&rarr;&nbsp; <b>3.7 × 10<sup>−3</sup></b></div>
-      <div class="mini">Move the decimal 3 places to get 3.7. Tiny number, so −3.</div>
-    </div>
-    <div>
-      <div class="mini-h">Scientific &rarr; Normal</div>
-      <div class="conv">2.5 × 10<sup>3</sup> &nbsp;&rarr;&nbsp; <b>2,500</b></div>
-      <div class="mini">Positive exponent: move right 3 (make it big).</div>
-      <div class="conv">1.2 × 10<sup>−7</sup> &nbsp;&rarr;&nbsp; <b>0.00000012</b></div>
-      <div class="mini">Negative exponent: move left 7 (make it tiny).</div>
-    </div>
-  </div>
-`)}
-${turn(`
-  ${prob(1, '140,000 &rarr; scientific', '1.4 × 10<sup>5</sup>', { h: 120 })}
-  ${prob(2, '0.000067 &rarr; scientific', '6.7 × 10<sup>−5</sup>', { h: 120 })}
-  ${prob(3, '3.2 × 10<sup>4</sup> &rarr; normal', '32,000', { h: 120 })}
-  ${prob(4, '5.1 × 10<sup>−3</sup> &rarr; normal', '0.0051', { h: 120 })}
-`, 2)}
-<div class="note"><b>Comparing?</b> Look at the exponent first — bigger exponent = bigger number. Same exponent? Compare the front numbers.</div>
-<div class="cmpq">
-  <div><b>5.</b> 3.7 × 10<sup>5</sup> <span class="blank">${ans('&gt;')}</span> 8.5 × 10<sup>4</sup></div>
-  <div><b>6.</b> 9.5 × 10<sup>4</sup> <span class="blank">${ans('&gt;')}</span> 3.7 × 10<sup>4</sup></div>
-  <div><b>7.</b> 5 × 10<sup>−1</sup> <span class="blank">${ans('&lt;')}</span> 3.7 × 10<sup>0</sup></div>
-</div>
-<div class="small center">Fill in each blank with &lt; or &gt;.</div>
-`);
-
 // 6.7 growth & decay
 const gd = (c) => choices(['Growth', 'Decay'], c);
 pages.push(`
@@ -414,6 +377,44 @@ ${watch(`
 `);
 
 
+// 6.9 scientific notation
+pages.push(`
+${header('6.9', 'Scientific Notation')}
+${rule('A short way to write HUGE and tiny numbers.', 'a × 10<sup>b</sup>',
+  `<div class="sn-rules"><span><b>a</b> is between 1 and 10</span><span><b>Big</b> number &rarr; <b>b</b> is positive</span><span><b>Tiny</b> number (0.00…) &rarr; <b>b</b> is negative</span></div>`)}
+${watch(`
+  <div class="vs2">
+    <div>
+      <div class="mini-h">Normal &rarr; Scientific</div>
+      <div class="conv">47,300 &nbsp;&rarr;&nbsp; <b>4.73 × 10<sup>4</sup></b></div>
+      <div class="mini">Move the decimal 4 places to get 4.73. Big number, so +4.</div>
+      <div class="conv">0.0037 &nbsp;&rarr;&nbsp; <b>3.7 × 10<sup>−3</sup></b></div>
+      <div class="mini">Move the decimal 3 places to get 3.7. Tiny number, so −3.</div>
+    </div>
+    <div>
+      <div class="mini-h">Scientific &rarr; Normal</div>
+      <div class="conv">2.5 × 10<sup>3</sup> &nbsp;&rarr;&nbsp; <b>2,500</b></div>
+      <div class="mini">Positive exponent: move right 3 (make it big).</div>
+      <div class="conv">1.2 × 10<sup>−7</sup> &nbsp;&rarr;&nbsp; <b>0.00000012</b></div>
+      <div class="mini">Negative exponent: move left 7 (make it tiny).</div>
+    </div>
+  </div>
+`)}
+${turn(`
+  ${prob(1, '140,000 &rarr; scientific', '1.4 × 10<sup>5</sup>', { h: 120 })}
+  ${prob(2, '0.000067 &rarr; scientific', '6.7 × 10<sup>−5</sup>', { h: 120 })}
+  ${prob(3, '3.2 × 10<sup>4</sup> &rarr; normal', '32,000', { h: 120 })}
+  ${prob(4, '5.1 × 10<sup>−3</sup> &rarr; normal', '0.0051', { h: 120 })}
+`, 2)}
+<div class="note"><b>Comparing?</b> Look at the exponent first — bigger exponent = bigger number. Same exponent? Compare the front numbers.</div>
+<div class="cmpq">
+  <div><b>5.</b> 3.7 × 10<sup>5</sup> <span class="blank">${ans('&gt;')}</span> 8.5 × 10<sup>4</sup></div>
+  <div><b>6.</b> 9.5 × 10<sup>4</sup> <span class="blank">${ans('&gt;')}</span> 3.7 × 10<sup>4</sup></div>
+  <div><b>7.</b> 5 × 10<sup>−1</sup> <span class="blank">${ans('&lt;')}</span> 3.7 × 10<sup>0</sup></div>
+</div>
+<div class="small center">Fill in each blank with &lt; or &gt;.</div>
+`);
+
 // Unit summary
 pages.push(`
 ${header('6', 'Unit 6 Summary')}
@@ -436,12 +437,6 @@ ${header('6', 'Unit 6 Summary')}
     <p><b>Neither:</b> no repeating pattern</p>
   </div>
   <div class="sbox">
-    <div class="sh">Scientific Notation</div>
-    <p class="sbig">a × 10<sup>b</sup> &nbsp;<span class="small">(a is 1 to 10)</span></p>
-    <p><b>Big</b> number &rarr; <b>+</b> exponent<br><span style="white-space:nowrap">47,300 = 4.73 × 10<sup>4</sup></span></p>
-    <p><b>Tiny</b> number &rarr; <b>−</b> exponent<br><span style="white-space:nowrap">0.0037 = 3.7 × 10<sup>−3</sup></span></p>
-  </div>
-  <div class="sbox">
     <div class="sh">Growth &amp; Decay Graphs</div>
     <p class="sbig">y = a · b<sup>x</sup></p>
     <p><b>b &gt; 1</b> &rarr; <b>Growth</b> (goes up)</p>
@@ -453,6 +448,12 @@ ${header('6', 'Unit 6 Summary')}
     <p><b>Growth:</b> y = C(1 + r)<sup>t</sup> <span class="small">interest, earns</span></p>
     <p><b>Decay:</b> y = C(1 − r)<sup>t</sup> <span class="small">depreciates, loses</span></p>
     <p><b>r</b> = % ÷ 100 &nbsp;(4% = 0.04) &nbsp;·&nbsp; add <b>$</b> and round to cents</p>
+  </div>
+  <div class="sbox">
+    <div class="sh">Scientific Notation</div>
+    <p class="sbig">a × 10<sup>b</sup> &nbsp;<span class="small">(a is 1 to 10)</span></p>
+    <p><b>Big</b> number &rarr; <b>+</b> exponent<br><span style="white-space:nowrap">47,300 = 4.73 × 10<sup>4</sup></span></p>
+    <p><b>Tiny</b> number &rarr; <b>−</b> exponent<br><span style="white-space:nowrap">0.0037 = 3.7 × 10<sup>−3</sup></span></p>
   </div>
 </div>
 `);
