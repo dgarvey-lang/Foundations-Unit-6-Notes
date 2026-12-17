@@ -12,7 +12,7 @@
 --bg:light-dark(#f3f5f8,#0d141d);--card:light-dark(#fff,#152131);--ink:light-dark(#1d1d1f,#e8eef6);--soft:light-dark(#555,#a9b6c6);
 --navy:light-dark(#1f3a5f,#8fb4e3);--band:#1f3a5f;--tint:light-dark(#eef3f9,#1b2b40);--gray:light-dark(#f4f4f4,#1a2637);--line:light-dark(#d9dee5,#2a3a50);
 --ok:light-dark(#1e7d32,#6fd08a);--okbg:light-dark(#e7f5ea,#13301c);--bad:light-dark(#c62828,#ff8a80);--badbg:light-dark(#fdecec,#3a1717);
---warn:light-dark(#fff7e0,#30280f);--blue:light-dark(#1a73e8,#7fb2ff);--green:light-dark(#2e7d32,#7ccf82);--red:light-dark(#c62828,#ff8a80)}
+--warn:light-dark(#fff7e0,#30280f);--hlbg:light-dark(#fff4c7,#3a3110);--blue:light-dark(#1a73e8,#7fb2ff);--green:light-dark(#2e7d32,#7ccf82);--red:light-dark(#c62828,#ff8a80)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Lexend',system-ui,sans-serif;overflow-x:clip;padding-bottom:150px}
@@ -35,6 +35,16 @@ main{max-width:900px;margin:18px auto;padding:0 12px}
 .sh h2{margin:0;font-size:24px;line-height:1.15;color:var(--navy)}
 .b{transition:opacity .45s, transform .45s}
 .b.pend{opacity:.07;transform:translateY(4px)}
+.hl{outline:3px solid #f2a900;outline-offset:4px;border-radius:8px;background-color:var(--hlbg);box-shadow:0 0 0 8px var(--hlbg);transition:outline-color .3s,background-color .3s,box-shadow .3s}
+tr.hl>td{background:var(--hlbg)}
+.cap .w{border-radius:4px;padding:0 1px;transition:background-color .12s}
+.cap .w.said{color:var(--soft)}
+.cap .w.now{background:#ffd54f;color:#1d1d1f}
+.packet{display:flex;gap:12px;align-items:center;background:var(--warn);border:2px solid #f2a900;border-radius:12px;padding:12px 16px;margin:0 0 14px;font-size:17px}
+.packet .pi{font-size:30px;line-height:1;flex:none}
+.packet a{color:var(--navy);font-weight:600}
+.pkr{display:flex;align-items:center;gap:8px;font-size:13px;background:rgba(255,255,255,.12);border-radius:8px;padding:6px 10px;margin-top:10px}
+.pkr a{color:#fff;font-weight:600}
 .rule{border:2.5px solid var(--navy);background:var(--tint);border-radius:12px;padding:12px 16px;margin:12px 0;text-align:center}
 .rbig{font-size:19px;font-weight:600}.rf{font-size:23px;margin-top:4px}.why{font-size:14px;color:var(--soft);margin-top:6px}
 .box{position:relative;border-radius:12px;padding:22px 16px 14px;margin:22px 0 12px}
@@ -96,7 +106,7 @@ svg .gl{stroke:var(--line);stroke-width:1}svg .ax{stroke:var(--ink);stroke-width
 .cw{font-size:14px;margin:8px 0}.cm{font-size:19px}
 .how{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin:14px 0}
 .how div{background:var(--tint);border-radius:10px;padding:12px;font-size:15px}
-.how b{display:block;color:var(--navy);margin-bottom:2px}
+.how>div>b:first-child{display:block;color:var(--navy);margin-bottom:2px}
 .pager{display:flex;justify-content:space-between;gap:10px;margin-top:18px}
 .btn{background:var(--gray);border:1.5px solid var(--line)}
 .btn.pri{background:var(--band);color:#fff;border-color:var(--band)}
@@ -149,7 +159,7 @@ body.docked .dock{display:flex}
 .ckeys .eq{background:var(--band);color:#fff;border-color:var(--band)}
 .ckeys .fn{font-size:14px}
 @media (max-width:600px){h1{font-size:24px}.slide{padding:16px 12px}.step{grid-template-columns:28px 1fr}.step .sm{grid-column:2}.sh h2{font-size:20px}}
-@media (prefers-reduced-motion:reduce){.b,.bar i{transition:none}.shake{animation:none}}
+@media (prefers-reduced-motion:reduce){.b,.bar i,.hl,.cap .w{transition:none}.shake{animation:none}}
 </style>
 </head>
 <body>
@@ -158,6 +168,7 @@ body.docked .dock{display:flex}
     <div><div class="course">Foundations Alg 1 Sem 2</div><h1>Unit 6: Exponents</h1></div>
     <div class="score" id="score">Solved 0 / 0</div>
   </div>
+  <div class="pkr"><span aria-hidden="true">📝</span><span><b>Fill in your notes packet as you watch.</b> No packet? <a href="packet/Unit6_Notes_Student.pdf" target="_blank" rel="noopener">Open the printable packet</a></span></div>
   <nav id="nav" aria-label="Lessons"></nav>
 </div></header>
 <main id="main"><div class="slide">Loading the lesson…</div></main>
@@ -239,12 +250,13 @@ const add=(id,code,title,html,beats)=>S.push({id,code,title,html,beats});
 SID='start';
 add('start','6','Start here',`
 <p style="font-size:18px;margin-top:0">These are the Unit 6 notes, read out loud. Use them if you missed class or want a redo.</p>
+<div class="packet"><span class="pi" aria-hidden="true">📝</span><div><b>Get your Unit 6 notes packet before you press ▶.</b> Complete it as you watch: copy each example and each step into your packet as it shows up. <a href="packet/Unit6_Notes_Student.pdf" target="_blank" rel="noopener">Print or open the packet</a></div></div>
 <div class="how">
-  <div><b>1. Listen</b>Press ▶ at the bottom. Each step appears as it's explained.</div>
+  <div><b>1. Listen &amp; write</b>Press ▶ at the bottom. Each step appears and lights up as it's explained. Write it in your packet.</div>
   <div><b>2. Try it</b>Type your answers in the boxes and press <b>Check</b>.</div>
   <div><b>3. Show your teacher</b>Finish at the last page and copy your score.</div>
 </div>
-<div class="note">Tip: to type a negative, use the minus key: <b>-2</b>. For a fraction, use a slash: <b>1/3</b>. Use your packet to write down the examples as you go.</div>
+<div class="note">Tip: to type a negative, use the minus key: <b>-2</b>. For a fraction, use a slash: <b>1/3</b>.</div>
 <h3 style="color:var(--navy);margin:18px 0 8px">Exponent rules cheat sheet</h3>
 <div class="cards">
   <div class="card"><div class="cn">Product</div><div class="cw">Multiplying?<br><b>ADD</b> exponents</div><div class="cm">${T('x^2 · x^3 = x^5')}</div></div>
@@ -254,6 +266,7 @@ add('start','6','Start here',`
   <div class="card"><div class="cn">Negative</div><div class="cw">Cross the line,<br><b>change the sign</b></div><div class="cm">${T('x^−2')} = ${fr(1,T('x^2'))}</div></div>
 </div>`,[
 {s:"Welcome to Unit 6, Exponents."},
+{s:"Before you start, get out your Unit 6 notes packet. Fill it in as you watch. Copy each example and each step into your packet as it shows up."},
 {s:"On every page, press play to hear the lesson. The steps will show up one at a time."},
 {s:"Then it's your turn. Type your answer in the boxes and press Check. If you get stuck, you'll get a hint."},
 {s:"At the end, copy your score and send it to your teacher. Press Next to start lesson 6.1."}]);
@@ -586,35 +599,63 @@ if(synth){pickVoice();synth.onvoiceschanged=pickVoice}
 const cap=document.getElementById('cap'),playB=document.getElementById('playB'),barI=document.getElementById('barI');
 function reveal(n){document.querySelectorAll('#main .b').forEach(e=>{if(+e.dataset.b<=n)e.classList.remove('pend')});
   const s=S[idx];st.seen[s.id]=Math.max(st.seen[s.id]||0,n);save()}
+/* follow-along: light up the step being read, and the word being said */
+let hlEls=[],raf=0,words=[],wordAt=[];
+function clearHL(){hlEls.forEach(e=>e.classList.remove('hl'));hlEls=[];cancelAnimationFrame(raf)}
+function targetFor(s,i){const b=s.beats[i];
+  if(b.b)return [...document.querySelectorAll(`#main .b[data-b="${b.b}"]`)];
+  let last=0;for(let j=0;j<i;j++)if(s.beats[j].b)last=s.beats[j].b;
+  if(/notes packet/i.test(b.s)){const k=document.querySelector('#main .packet');if(k)return [k]}
+  if(/your turn|try problem|try it|now you/i.test(b.s)){const ref=last&&document.querySelector(`#main .b[data-b="${last}"]`);
+    const turns=[...document.querySelectorAll('#main .box.turn')];
+    const t=turns.find(t=>!ref||ref.compareDocumentPosition(t)&Node.DOCUMENT_POSITION_FOLLOWING)||turns[turns.length-1];if(t)return [t]}
+  if(last)return [...document.querySelectorAll(`#main .b[data-b="${last}"]`)];
+  if(i===0){const h=document.querySelector('#main .sh');return h?[h]:[]}
+  return []}
+function setCap(text){cap.innerHTML='';const line=document.createElement('span');cap.append(line);words=[];wordAt=[];let pos=0,tot=0;const w=[];
+  text.split(/(\s+)/).forEach(tok=>{if(!tok)return;if(/^\s+$/.test(tok)){line.append(tok);pos+=tok.length;return}
+    const sp=document.createElement('span');sp.className='w';sp.textContent=tok;line.append(sp);
+    // time weight: letters, plus a pause after punctuation
+    const wt=tok.replace(/[^\w]/g,'').length+2+(/[.!?]$/.test(tok)?5:/[,;:]$/.test(tok)?2:0);
+    words.push({el:sp,start:pos});w.push(wt);tot+=wt;pos+=tok.length});
+  let acc=0;w.forEach(x=>{wordAt.push(acc/tot);acc+=x})}
+function markWord(k){words.forEach((w,i)=>{w.el.classList.toggle('said',i<k);w.el.classList.toggle('now',i===k)})}
+function markChar(c){let k=0;for(let i=0;i<words.length;i++)if(words[i].start<=c)k=i;markWord(k)}
+function followAudio(a){cancelAnimationFrame(raf);const tick=()=>{if(a!==audio)return;
+  if(a.duration&&isFinite(a.duration)){const lead=.08,f=Math.min(1,Math.max(0,(a.currentTime/a.duration-lead)/(1-2*lead)));
+    let k=0;for(let i=0;i<wordAt.length;i++)if(wordAt[i]<=f)k=i;markWord(k)}
+  if(!a.paused&&!a.ended)raf=requestAnimationFrame(tick)};raf=requestAnimationFrame(tick)}
 function setBar(){const s=S[idx];barI.style.width=(Math.min(bi,s.beats.length)/s.beats.length*100)+'%'}
 function maxB(){return Math.max(0,...[...document.querySelectorAll('#main .b')].map(e=>+e.dataset.b))}
 function showBeat(){const s=S[idx],b=s.beats[bi];if(!b)return;
   let need=0;for(let i=0;i<=bi;i++)if(s.beats[i].b)need=Math.max(need,s.beats[i].b);reveal(need);
-  cap.textContent=b.s;setBar();
+  setCap(b.s);setBar();
+  clearHL();hlEls=targetFor(s,bi);hlEls.forEach(e=>e.classList.add('hl'));
   // only follow along if the step is off screen and the student isn't typing
-  const el=b.b&&document.querySelector(`#main .b[data-b="${b.b}"]`);
+  const el=hlEls[0];
   if(el&&!document.activeElement?.closest('input,textarea,select')){const r=el.getBoundingClientRect(),bottom=innerHeight-160;
     if(r.top<0||r.bottom>bottom)el.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}}
 const rate=()=>+document.getElementById('spd').value;
 function next(my){if(my!==run||!playing)return;bi++;setTimeout(()=>{if(my===run&&playing)speak()},300)}
 function speakTTS(my,text){if(!synth){playing=false;setPlay();cap.textContent='Sound is not available here. Use ⏭ to step through and read along.';return}
   const u=new SpeechSynthesisUtterance(text);u.rate=rate()*.95;if(voice)u.voice=voice;u.lang='en-US';
-  u.onend=()=>next(my);u.onerror=()=>{if(my===run){playing=false;setPlay()}};synth.speak(u)}
-function speak(){const s=S[idx];if(bi>=s.beats.length){stop();bi=s.beats.length;setBar();reveal(maxB());cap.textContent='Done. Try Your Turn, or press Next.';return}
+  u.onboundary=e=>{if(my===run&&e.name!=='sentence')markChar(e.charIndex)};u.onend=()=>{markWord(words.length);next(my)};u.onerror=()=>{if(my===run){playing=false;setPlay()}};synth.speak(u)}
+function speak(){const s=S[idx];if(bi>=s.beats.length){stop();clearHL();bi=s.beats.length;setBar();reveal(maxB());cap.textContent='Done. Try Your Turn, or press Next.';return}
   showBeat();
   const my=++run,text=s.beats[bi].s;
   if(useTTS)return speakTTS(my,text);
   audio=new Audio(`audio/${s.id}-${bi}.mp3`);audio.playbackRate=rate();
-  audio.onended=()=>next(my);
+  audio.onplaying=()=>followAudio(audio);
+  audio.onended=()=>{markWord(words.length);next(my)};
   audio.onerror=()=>{if(my!==run)return;useTTS=true;speakTTS(my,text)};
   audio.play().catch(()=>{if(my===run&&playing&&audio.error){useTTS=true;speakTTS(my,text)}})}
 function setPlay(){playB.textContent=playing?'❚❚':'▶';playB.setAttribute('aria-label',playing?'Pause narration':'Play narration')}
 function play(){if(bi>=S[idx].beats.length)bi=0;playing=true;setPlay();if(synth)synth.cancel();speak()}
-function stop(){playing=false;run++;if(audio){audio.onended=audio.onerror=null;audio.pause();audio=null}if(synth)synth.cancel();setPlay()}
+function stop(){playing=false;run++;cancelAnimationFrame(raf);if(audio){audio.onended=audio.onerror=audio.onplaying=null;audio.pause();audio=null}if(synth)synth.cancel();setPlay()}
 playB.onclick=()=>playing?stop():play();
 document.getElementById('nextB').onclick=()=>{const was=playing;stop();bi=Math.min(bi+(cap.dataset.started?1:0),S[idx].beats.length);cap.dataset.started=1;if(was){play()}else if(bi<S[idx].beats.length)showBeat();else speak()};
 document.getElementById('prevB').onclick=()=>{const was=playing;stop();bi=Math.max(0,bi-1);cap.dataset.started=1;if(was)play();else showBeat()};
-document.getElementById('allB').onclick=()=>{stop();reveal(maxB());bi=S[idx].beats.length;setBar();cap.textContent='All steps shown. Press ▶ to hear it from the start.'};
+document.getElementById('allB').onclick=()=>{stop();clearHL();reveal(maxB());bi=S[idx].beats.length;setBar();cap.textContent='All steps shown. Press ▶ to hear it from the start.'};
 document.getElementById('spd').onchange=()=>{if(playing){stop();play()}};
 
 /* ---------- render ---------- */
@@ -624,7 +665,7 @@ function renderNav(){nav.innerHTML=S.map((s,i)=>{const done=s.ids.length&&s.ids.
   return `<button type="button" data-i="${i}" aria-current="${i===idx}">${NAV[s.id]}${done?'<span class="dot" aria-label="done"></span>':''}</button>`}).join('');
   const cur=nav.querySelector('[aria-current=true]');if(cur){const l=cur.offsetLeft-nav.offsetLeft;if(l<nav.scrollLeft||l+cur.offsetWidth>nav.scrollLeft+nav.clientWidth)nav.scrollLeft=l-16}}
 nav.onclick=e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i)};
-function go(i,push=true){stop();idx=Math.max(0,Math.min(S.length-1,i));bi=0;delete cap.dataset.started;const s=S[idx];
+function go(i,push=true){stop();clearHL();idx=Math.max(0,Math.min(S.length-1,i));bi=0;delete cap.dataset.started;const s=S[idx];
   main.innerHTML=`<div class="slide"><div class="sh"><span class="code">${s.code}</span><h2>${s.title}</h2></div>${s.html}
    <div class="pager"><button type="button" class="btn" id="pv" ${idx?'':'disabled'}>← Back</button><button type="button" class="btn pri" id="nx" ${idx<S.length-1?'':'disabled'}>Next →</button></div></div>`;
   const seen=st.seen[s.id]||0;main.querySelectorAll('.b').forEach(e=>{if(+e.dataset.b>seen)e.classList.add('pend')});
