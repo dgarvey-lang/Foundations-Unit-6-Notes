@@ -40,6 +40,11 @@ tr.hl>td{background:var(--hlbg)}
 .cap .w{border-radius:4px;padding:0 1px;transition:background-color .12s}
 .cap .w.said{color:var(--soft)}
 .cap .w.now{background:#ffd54f;color:#1d1d1f}
+.ppause{display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap;background:var(--warn);border:2px solid #f2a900;border-radius:10px;padding:10px 14px;margin:4px 0 14px;font-size:15px}
+.ppause .pi{font-size:26px;line-height:1;flex:none}
+.ppause ol{margin:4px 0 0;padding-left:20px}
+.ppause>div{flex:1 1 260px}
+.ppause .btn{flex:none;align-self:center}
 .packet{display:flex;gap:12px;align-items:center;background:var(--warn);border:2px solid #f2a900;border-radius:12px;padding:12px 16px;margin:0 0 14px;font-size:17px}
 .packet .pi{font-size:30px;line-height:1;flex:none}
 .packet a{color:var(--navy);font-weight:600}
@@ -49,7 +54,7 @@ tr.hl>td{background:var(--hlbg)}
 .rbig{font-size:19px;font-weight:600}.rf{font-size:23px;margin-top:4px}.why{font-size:14px;color:var(--soft);margin-top:6px}
 .box{position:relative;border-radius:12px;padding:22px 16px 14px;margin:22px 0 12px}
 .watch{background:var(--gray);border:1.5px solid var(--line)}
-.turn{border:2px dashed var(--navy)}
+.turn{border:2px dashed var(--navy);scroll-margin-top:28px}
 .tag{position:absolute;top:-12px;left:14px;background:var(--band);color:#fff;font-size:12px;font-weight:600;padding:3px 12px;border-radius:20px}
 .watch>.tag{background:#555}
 .pt{font-size:22px;font-weight:600;margin-bottom:6px}
@@ -253,7 +258,7 @@ add('start','6','Start here',`
 <div class="packet"><span class="pi" aria-hidden="true">📝</span><div><b>Get your Unit 6 notes packet before you press ▶.</b> Complete it as you watch: copy each example and each step into your packet as it shows up. <a href="packet/Unit6_Notes_Student.pdf" target="_blank" rel="noopener">Print or open the packet</a></div></div>
 <div class="how">
   <div><b>1. Listen &amp; write</b>Press ▶ at the bottom. Each step appears and lights up as it's explained. Write it in your packet.</div>
-  <div><b>2. Try it</b>Type your answers in the boxes and press <b>Check</b>.</div>
+  <div><b>2. Try it</b>At each Your Turn, the video pauses. Work the problems in your packet, then type your answers in the boxes and press <b>Check</b>.</div>
   <div><b>3. Show your teacher</b>Finish at the last page and copy your score.</div>
 </div>
 <div class="note">Tip: to type a negative, use the minus key: <b>-2</b>. For a fraction, use a slash: <b>1/3</b>.</div>
@@ -636,27 +641,45 @@ function showBeat(){const s=S[idx],b=s.beats[bi];if(!b)return;
   if(el&&!document.activeElement?.closest('input,textarea,select')){const r=el.getBoundingClientRect(),bottom=innerHeight-160;
     if(r.top<0||r.bottom>bottom)el.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}}
 const rate=()=>+document.getElementById('spd').value;
-function next(my){if(my!==run||!playing)return;bi++;setTimeout(()=>{if(my===run&&playing)speak()},300)}
-function speakTTS(my,text){if(!synth){playing=false;setPlay();cap.textContent='Sound is not available here. Use ⏭ to step through and read along.';return}
+/* practice: after a Your Turn line, stop and give students time to work */
+const PRACTICE_SAY="The video is paused so you can practice. Work each problem in your notes packet first. Then type your answers into the computer and press Check to see if you're right. When you're finished, press Keep going.";
+let practiceOn=false;
+function isPractice(s,i){return /your turn|try problem|try it|now you/i.test(s.beats[i].s)&&!!document.querySelector('#main .box.turn')}
+function clearPractice(){practiceOn=false;document.querySelectorAll('#main .ppause').forEach(e=>e.remove())}
+function practicePause(my){practiceOn=true;
+  const box=hlEls.map(e=>e.closest('.box.turn')||e).find(e=>e.matches('.box.turn'))||document.querySelector('#main .box.turn');
+  document.querySelectorAll('#main .ppause').forEach(e=>e.remove());
+  const d=document.createElement('div');d.className='ppause';d.setAttribute('role','status');
+  d.innerHTML=`<span class="pi" aria-hidden="true">⏸</span><div><b>Practice time. The video is paused.</b><ol><li>Work each problem in your <b>notes packet</b>.</li><li>Type your answers here and press <b>Check</b> to see if you're right.</li></ol></div><button type="button" class="btn pri">Keep going ▶</button>`;
+  d.querySelector('button').onclick=keepGoing;
+  const tag=box&&box.querySelector(':scope>.tag');if(tag)tag.after(d);else if(box)box.prepend(d);
+  if(box&&!document.activeElement?.closest('input,textarea,select'))box.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+  setCap(PRACTICE_SAY);
+  playClip(my,'audio/practice.mp3',PRACTICE_SAY,()=>{if(my!==run)return;playing=false;run++;setPlay();
+    cap.textContent='⏸ Paused for practice. Work the problems in your packet, type your answers, and press Check. Then press Keep going.'})}
+function keepGoing(){clearPractice();if(bi>=S[idx].beats.length){if(idx<S.length-1){go(idx+1);play()}}else play()}
+function next(my){if(my!==run||!playing)return;if(isPractice(S[idx],bi)){bi++;setBar();return practicePause(my)}bi++;setTimeout(()=>{if(my===run&&playing)speak()},300)}
+function speakTTS(my,text,done=()=>next(my)){if(!synth){playing=false;setPlay();cap.textContent='Sound is not available here. Use ⏭ to step through and read along.';return}
   const u=new SpeechSynthesisUtterance(text);u.rate=rate()*.95;if(voice)u.voice=voice;u.lang='en-US';
-  u.onboundary=e=>{if(my===run&&e.name!=='sentence')markChar(e.charIndex)};u.onend=()=>{markWord(words.length);next(my)};u.onerror=()=>{if(my===run){playing=false;setPlay()}};synth.speak(u)}
+  u.onboundary=e=>{if(my===run&&e.name!=='sentence')markChar(e.charIndex)};u.onend=()=>{markWord(words.length);done()};u.onerror=()=>{if(my===run){playing=false;setPlay()}};synth.speak(u)}
 function speak(){const s=S[idx];if(bi>=s.beats.length){stop();clearHL();bi=s.beats.length;setBar();reveal(maxB());cap.textContent='Done. Try Your Turn, or press Next.';return}
   showBeat();
-  const my=++run,text=s.beats[bi].s;
-  if(useTTS)return speakTTS(my,text);
-  audio=new Audio(`audio/${s.id}-${bi}.mp3`);audio.playbackRate=rate();
-  audio.onplaying=()=>followAudio(audio);
-  audio.onended=()=>{markWord(words.length);next(my)};
-  audio.onerror=()=>{if(my!==run)return;useTTS=true;speakTTS(my,text)};
-  audio.play().catch(()=>{if(my===run&&playing&&audio.error){useTTS=true;speakTTS(my,text)}})}
+  const my=++run;playClip(my,`audio/${s.id}-${bi}.mp3`,s.beats[bi].s,()=>next(my))}
+function playClip(my,url,text,done){
+  if(useTTS)return speakTTS(my,text,done);
+  const a=audio=new Audio(url);a.playbackRate=rate();
+  a.onplaying=()=>followAudio(a);
+  a.onended=()=>{markWord(words.length);done()};
+  a.onerror=()=>{if(my!==run)return;useTTS=true;speakTTS(my,text,done)};
+  a.play().catch(()=>{if(my===run&&playing&&a.error){useTTS=true;speakTTS(my,text,done)}})}
 function setPlay(){playB.textContent=playing?'❚❚':'▶';playB.setAttribute('aria-label',playing?'Pause narration':'Play narration')}
 function play(){if(bi>=S[idx].beats.length)bi=0;playing=true;setPlay();if(synth)synth.cancel();speak()}
 function stop(){playing=false;run++;cancelAnimationFrame(raf);if(audio){audio.onended=audio.onerror=audio.onplaying=null;audio.pause();audio=null}if(synth)synth.cancel();setPlay()}
-playB.onclick=()=>playing?stop():play();
-document.getElementById('nextB').onclick=()=>{const was=playing;stop();bi=Math.min(bi+(cap.dataset.started?1:0),S[idx].beats.length);cap.dataset.started=1;if(was){play()}else if(bi<S[idx].beats.length)showBeat();else speak()};
-document.getElementById('prevB').onclick=()=>{const was=playing;stop();bi=Math.max(0,bi-1);cap.dataset.started=1;if(was)play();else showBeat()};
-document.getElementById('allB').onclick=()=>{stop();clearHL();reveal(maxB());bi=S[idx].beats.length;setBar();cap.textContent='All steps shown. Press ▶ to hear it from the start.'};
-document.getElementById('spd').onchange=()=>{if(playing){stop();play()}};
+playB.onclick=()=>playing?stop():practiceOn?keepGoing():play();
+document.getElementById('nextB').onclick=()=>{const was=playing;stop();clearPractice();bi=Math.min(bi+(cap.dataset.started?1:0),S[idx].beats.length);cap.dataset.started=1;if(was){play()}else if(bi<S[idx].beats.length)showBeat();else speak()};
+document.getElementById('prevB').onclick=()=>{const was=playing;stop();clearPractice();bi=Math.max(0,bi-1);cap.dataset.started=1;if(was)play();else showBeat()};
+document.getElementById('allB').onclick=()=>{stop();clearHL();clearPractice();reveal(maxB());bi=S[idx].beats.length;setBar();cap.textContent='All steps shown. Press ▶ to hear it from the start.'};
+document.getElementById('spd').onchange=()=>{if(audio)audio.playbackRate=rate();else if(playing&&!practiceOn){stop();play()}};
 
 /* ---------- render ---------- */
 const main=document.getElementById('main'),nav=document.getElementById('nav');
@@ -665,7 +688,7 @@ function renderNav(){nav.innerHTML=S.map((s,i)=>{const done=s.ids.length&&s.ids.
   return `<button type="button" data-i="${i}" aria-current="${i===idx}">${NAV[s.id]}${done?'<span class="dot" aria-label="done"></span>':''}</button>`}).join('');
   const cur=nav.querySelector('[aria-current=true]');if(cur){const l=cur.offsetLeft-nav.offsetLeft;if(l<nav.scrollLeft||l+cur.offsetWidth>nav.scrollLeft+nav.clientWidth)nav.scrollLeft=l-16}}
 nav.onclick=e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i)};
-function go(i,push=true){stop();clearHL();idx=Math.max(0,Math.min(S.length-1,i));bi=0;delete cap.dataset.started;const s=S[idx];
+function go(i,push=true){stop();clearHL();practiceOn=false;idx=Math.max(0,Math.min(S.length-1,i));bi=0;delete cap.dataset.started;const s=S[idx];
   main.innerHTML=`<div class="slide"><div class="sh"><span class="code">${s.code}</span><h2>${s.title}</h2></div>${s.html}
    <div class="pager"><button type="button" class="btn" id="pv" ${idx?'':'disabled'}>← Back</button><button type="button" class="btn pri" id="nx" ${idx<S.length-1?'':'disabled'}>Next →</button></div></div>`;
   const seen=st.seen[s.id]||0;main.querySelectorAll('.b').forEach(e=>{if(+e.dataset.b>seen)e.classList.add('pend')});
