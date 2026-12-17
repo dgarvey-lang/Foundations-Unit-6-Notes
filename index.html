@@ -700,7 +700,10 @@ function practicePause(my){practiceOn=true;
   playClip(my,'audio/practice.mp3',PRACTICE_SAY,()=>{if(my!==run)return;playing=false;run++;setPlay();
     cap.textContent='⏸ Paused for practice. Work the problems in your packet, type your answers, and press Check. Then press Keep going.'})}
 function keepGoing(){clearPractice();if(bi>=S[idx].beats.length){if(idx<S.length-1){go(idx+1);play()}}else play()}
-function next(my){if(my!==run||!playing)return;if(isPractice(S[idx],bi)){bi++;setBar();return practicePause(my)}bi++;setTimeout(()=>{if(my===run&&playing)speak()},300)}
+// pause between sentences: longer after a new step appears, so students can look and write it down
+const PAUSE=1100,STEP_PAUSE=2200;
+function next(my){if(my!==run||!playing)return;if(isPractice(S[idx],bi)){bi++;setBar();return practicePause(my)}const shown=S[idx].beats[bi]?.b;bi++;
+  setTimeout(()=>{if(my===run&&playing)speak()},(shown?STEP_PAUSE:PAUSE)/rate())}
 function speakTTS(my,text,done=()=>next(my)){if(!synth){playing=false;setPlay();cap.textContent='Sound is not available here. Use ⏭ to step through and read along.';return}
   const u=new SpeechSynthesisUtterance(text);u.rate=rate()*.95;if(voice)u.voice=voice;u.lang='en-US';
   u.onboundary=e=>{if(my===run&&e.name!=='sentence')markChar(e.charIndex)};u.onend=()=>{markWord(words.length);done()};u.onerror=()=>{if(my===run){playing=false;setPlay()}};synth.speak(u)}
