@@ -40,6 +40,12 @@ tr.hl>td{background:var(--hlbg)}
 .cap .w{border-radius:4px;padding:0 1px;transition:background-color .12s}
 .cap .w.said{color:var(--soft)}
 .cap .w.now{background:#ffd54f;color:#1d1d1f}
+.more{margin-top:14px;border-top:1px dashed var(--line);padding-top:12px}
+.moreB{font-size:15px}
+.mex{background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;margin-top:10px}
+.mex .pt{font-size:19px}
+.mex .ctl{margin-top:8px}
+.mstep[hidden],.moreL[hidden],.mex .ctl[hidden]{display:none}
 .ppause{display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap;background:var(--warn);border:2px solid #f2a900;border-radius:10px;padding:10px 14px;margin:4px 0 14px;font-size:15px}
 .ppause .pi{font-size:26px;line-height:1;flex:none}
 .ppause ol{margin:4px 0 0;padding-left:20px}
@@ -229,7 +235,43 @@ const prob=({n,q,a='',hint='',wide=false})=>`<div class="prob" data-id="${SID}-$
   <div class="q"><span class="n">${n}.</span>${T(q)}</div>${a?`<div class="a">${a}</div>`:''}
   <div class="ctl">${a.includes('<input')?'<button type="button" class="chk">Check</button>':''}<button type="button" class="show" hidden>Show answer</button><span class="fb" role="status"></span></div></div>`;
 const turn=(ps,label='Your Turn')=>`<div class="box turn"><div class="tag">${label}</div><div class="grid">${ps.map(prob).join('')}</div></div>`;
-const watch=(inner)=>`<div class="box watch"><div class="tag">Watch Me</div>${inner}</div>`;
+/* extra worked examples, one list per Watch Me box, in page order */
+const MORE=[
+ // 6.1 product rule
+ [{q:'3x^2y^5 · 4x^6y',s:[['Multiply the numbers','3 · 4 = 12'],['Add the x exponents','x^(2 + 6) = x^8'],['Add the y exponents','y^(5 + 1) = y^6']],a:'12x^8y^6'},
+  {q:'−2a^4b^3 · 6ab^2',s:[['Multiply the numbers','−2 · 6 = −12'],['Add the a exponents','a^(4 + 1) = a^5'],['Add the b exponents','b^(3 + 2) = b^5']],a:'−12a^5b^5'}],
+ // 6.1 power rule
+ [{q:'(2x^5y^2)^4',s:[['Give the 4 to every piece','2^4 · (x^5)^4 · (y^2)^4'],['Multiply the exponents','2^4 · x^20 · y^8'],['Work out the number','2^4 = 2 · 2 · 2 · 2 = 16']],a:'16x^20y^8'},
+  {q:'(−5a^3b)^2',s:[['Give the 2 to every piece','(−5)^2 · (a^3)^2 · b^2'],['Multiply the exponents','(−5)^2 · a^6 · b^2'],['Work out the number','(−5)(−5) = 25']],a:'25a^6b^2'}],
+ // 6.1 zero rule
+ [{q:'(−6m)^0',s:[['What is to the 0?','The whole ( ) is to the 0'],['Anything to the 0 is 1','(−6m)^0 = 1']],a:'1'},
+  {q:'8a^3b^0',s:[['What is to the 0?','Only the b is to the 0'],['b^0 = 1','8a^3 · 1']],a:'8a^3'}],
+ // 6.2 mixed
+ [{q:'(2a^4b)^3 · 3ab^5',s:[['Power rule on the ( )','8a^12b^3 · 3ab^5'],['Multiply the numbers','8 · 3 = 24'],['Add the exponents','a^(12 + 1) b^(3 + 5)']],a:'24a^13b^8'},
+  {q:'(x^3y^2)^4 · 5x^0y',s:[['Power rule on the ( )','x^12y^8 · 5x^0y'],['Cross out the zero power (x^0 = 1)','x^12y^8 · 5y'],['Add the y exponents','y^(8 + 1) = y^9']],a:'5x^12y^9'}],
+ // 6.3 quotient
+ [{q:fr('12x^9y^6','3x^2y^5'),s:[['Divide the numbers','12 ÷ 3 = 4'],['Subtract the x exponents (top − bottom)','x^(9 − 2) = x^7'],['Subtract the y exponents','y^(6 − 5) = y^1 = y']],a:'4x^7y'},
+  {q:fr('6a^5','18a^2'),s:[['Simplify the numbers like a fraction',fr(6,18)+' = '+fr(1,3)],['Subtract the exponents (top − bottom)','a^(5 − 2) = a^3'],['Put it together (a^3 stays on top)',fr('a^3',3)]],a:fr('a^3',3)}],
+ // 6.3 negative
+ [{q:'5^−2',s:[['Cross the line, change the sign',fr(1,'5^2')],['Work it out',fr(1,25)]],a:fr(1,25)},
+  {q:fr('6x^3','x^8'),s:[['Quotient rule (top − bottom)','6x^(3 − 8) = 6x^−5'],['Cross the line (6 stays)',fr(6,'x^5')]],a:fr(6,'x^5')}],
+ // 6.6 scientific notation
+ [{q:'2,080,000 → scientific',s:[['Move the decimal to get a number from 1 to 10','2.08'],['Count the moves','6 places'],['Big number, so the exponent is positive','2.08 × 10^6']],a:'2.08 × 10^6'},
+  {q:'8.1 × 10^−4 → normal',s:[['Negative exponent: make it tiny','Move the decimal left 4'],['Fill empty spots with zeros','0.00081']],a:'0.00081'}],
+ // 6.7 growth & decay graphs
+ [{q:'y = 2^(x)',s:[['x = −2','2^−2 = '+fr(1,'2^2')+' = '+fr(1,4)],['x = −1','2^−1 = '+fr(1,2)],['x = 0','2^0 = 1'],['x = 1','2^1 = 2'],['x = 2','2^2 = 4'],['Growth or decay?','b = 2, and 2 &gt; 1 → <b>Growth</b>']],a:'Growth',x:`<div style="margin-top:8px">${graph({fn:x=>2**x,pts:[[-2,.25],[-1,.5],[0,1],[1,2],[2,4]],w:180,h:180})}</div>`},
+  {q:`y = (${fr(1,2)})^(x)`,s:[['x = −2',`(${fr(1,2)})^−2 = 2^2 = 4`],['x = −1',`(${fr(1,2)})^−1 = 2`],['x = 0',`(${fr(1,2)})^0 = 1`],['x = 1',fr(1,2)],['x = 2',fr(1,4)],['Growth or decay?',`b = ${fr(1,2)}, a fraction less than 1 → <b>Decay</b>`]],a:'Decay',x:`<div style="margin-top:8px">${graph({fn:x=>.5**x,pts:[[-2,4],[-1,2],[0,1],[1,.5],[2,.25]],w:180,h:180})}</div>`}],
+ // 6.8 compound interest
+ [{q:'You put $2,000 in a savings account that <u>earns 5% interest</u> each year. How much is there after 6 years?',s:[['Growth or decay?','"earns interest" → <b>Growth</b>: y = C(1 + r)^(t)'],['Fill in what you know','C = 2000, r = 5 ÷ 100 = 0.05, t = 6'],['Plug in','y = 2000(1 + 0.05)^6'],['Calculator, then round to the cent','2000 × 1.05 ^ 6 = 2680.19']],a:'$2,680.19'},
+  {q:'A new phone costs $800. It <u>loses 15%</u> of its value each year. What is it worth after 3 years?',s:[['Growth or decay?','"loses" → <b>Decay</b>: y = C(1 − r)^(t)'],['Fill in what you know','C = 800, r = 15 ÷ 100 = 0.15, t = 3'],['Plug in','y = 800(1 − 0.15)^3'],['Calculator, then round to the cent','800 × 0.85 ^ 3 = 491.30']],a:'$491.30'}]];
+let WI=0;
+const more=exs=>!exs||!exs.length?'':`<div class="more"><button type="button" class="btn moreB" aria-expanded="false">➕ Need more examples? Show ${exs.length} more</button>
+ <div class="moreL" hidden><div class="why" style="text-align:left">Try each step in your notes packet first, then press <b>Next step</b> to check yourself.</div>
+ ${exs.map((e,i)=>`<div class="mex"><div class="pt">Example ${i+1}: ${T(e.q)}</div>
+  ${e.s.map(([l,m],j)=>`<div class="step mstep" hidden><span class="sn">${j+1}</span><span class="sl">${T(l)}</span><span class="sm">${T(m)}</span></div>`).join('')}
+  <div class="res mstep" hidden>Answer: <span class="boxed">${T(e.a)}</span>${e.x||''}</div>
+  <div class="ctl"><button type="button" class="chk nxs">Next step</button><button type="button" class="show alls">Show all steps</button></div></div>`).join('')}</div></div>`;
+const watch=(inner)=>`<div class="box watch"><div class="tag">Watch Me</div>${inner}${more(MORE[WI++])}</div>`;
 
 function graph({xmin=-5,xmax=5,ymin=-1,ymax=10,w=230,h=230,fn=null,pts=[],color='var(--blue)',hide=false,labels=true}){
   const sx=x=>(x-xmin)/(xmax-xmin)*w, sy=y=>h-(y-ymin)/(ymax-ymin)*h;
@@ -704,7 +746,13 @@ function go(i,push=true){stop();clearHL();practiceOn=false;idx=Math.max(0,Math.m
   if(push){try{history.replaceState(null,'','#'+s.id)}catch(e){}}
   window.scrollTo(0,0);renderNav()}
 
-main.addEventListener('click',e=>{const pr=e.target.closest('.prob');if(!pr)return;
+main.addEventListener('click',e=>{
+  const mb=e.target.closest('.moreB');if(mb){const l=mb.nextElementSibling,open=l.hidden;l.hidden=!open;mb.setAttribute('aria-expanded',open);
+    mb.textContent=open?'➖ Hide extra examples':`➕ Need more examples? Show ${l.querySelectorAll('.mex').length} more`;if(open&&playing)stop();return}
+  const nx=e.target.closest('.nxs,.alls');if(nx){const ex=nx.closest('.mex'),hid=[...ex.querySelectorAll('.mstep[hidden]')];
+    (nx.classList.contains('alls')?hid:hid.slice(0,1)).forEach(h=>h.hidden=false);
+    if(ex.querySelectorAll('.mstep[hidden]').length===0)ex.querySelector('.ctl').hidden=true;return}
+  const pr=e.target.closest('.prob');if(!pr)return;
   if(e.target.closest('.chk'))return check(pr);
   if(e.target.closest('.show'))return showAns(pr);
   const c=e.target.closest('.ch');if(c){const g=c.closest('.chs');g.querySelectorAll('.ch').forEach(x=>x.classList.remove('sel','good','wrong'));c.classList.add('sel');
