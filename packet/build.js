@@ -71,6 +71,10 @@ function table(xs, ys, { hide = false, notes = null } = {}) {
 }
 
 // ---------- pages ----------
+// mascot: announces each quiz and test
+const MASCOT = `data:image/png;base64,${fs.readFileSync(path.join(__dirname, '..', 'mascot.png')).toString('base64')}`;
+const quiz = (code, name, kind = 'Quiz') => `<div class="quiz"><img src="${MASCOT}" alt=""><div class="bub"><div class="bt">${kind} time!</div><div class="bn">${code} &nbsp;${name}</div><div>Stop here. Ask your teacher for the ${kind.toLowerCase()}.</div><div class="by">– Larry the Linear Lemur</div></div></div>`;
+
 const pages = [];
 
 // Cover + overview + cheat sheet
@@ -106,6 +110,7 @@ pages.push(`
       <li><b>No</b> negative exponents</li>
       <li>Numbers are multiplied / divided out</li>
     </ul>
+    <div class="quiz mini"><img src="${MASCOT}" alt=""><div class="bub"><b>I'm Larry the Linear Lemur!</b><br>See me? It's quiz or test time!</div></div>
   </div>
 </div>
 <h3 class="cs">Exponent Rules Cheat Sheet</h3>
@@ -246,16 +251,17 @@ ${watch(`
   </div>
 `)}
 ${turn(`
-  ${prob(1, '−2q<sup>−3</sup>', fr('−2', 'q<sup>3</sup>'), { h: 135 })}
-  ${prob(2, fr('1', 'y<sup>−5</sup>'), 'y<sup>5</sup>', { h: 135 })}
-  ${prob(3, fr('−4b<sup>−3</sup>', 'b<sup>2</sup>'), fr('−4', 'b<sup>5</sup>'), { h: 135 })}
+  ${prob(1, '−2q<sup>−3</sup>', fr('−2', 'q<sup>3</sup>'), { h: 108 })}
+  ${prob(2, fr('1', 'y<sup>−5</sup>'), 'y<sup>5</sup>', { h: 108 })}
+  ${prob(3, fr('−4b<sup>−3</sup>', 'b<sup>2</sup>'), fr('−4', 'b<sup>5</sup>'), { h: 108 })}
 `)}
 <h3 class="sub">Put it all together</h3>
 ${turn(`
-  ${prob(4, fr('24x<sup>4</sup>y<sup>5</sup>', '8x<sup>3</sup>y<sup>8</sup>'), fr('3x', 'y<sup>3</sup>'), { h: 185 })}
-  ${prob(5, 'x<sup>−2</sup>y<sup>−3</sup>z<sup>5</sup>', fr('z<sup>5</sup>', 'x<sup>2</sup>y<sup>3</sup>'), { h: 185 })}
-  ${prob(6, fr('15z<sup>7</sup>x<sup>−4</sup>', '5z<sup>4</sup>x<sup>4</sup>'), fr('3z<sup>3</sup>', 'x<sup>8</sup>'), { h: 185 })}
+  ${prob(4, fr('24x<sup>4</sup>y<sup>5</sup>', '8x<sup>3</sup>y<sup>8</sup>'), fr('3x', 'y<sup>3</sup>'), { h: 138 })}
+  ${prob(5, 'x<sup>−2</sup>y<sup>−3</sup>z<sup>5</sup>', fr('z<sup>5</sup>', 'x<sup>2</sup>y<sup>3</sup>'), { h: 138 })}
+  ${prob(6, fr('15z<sup>7</sup>x<sup>−4</sup>', '5z<sup>4</sup>x<sup>4</sup>'), fr('3z<sup>3</sup>', 'x<sup>8</sup>'), { h: 138 })}
 `)}
+${quiz('6.5', 'Unit 6 Quiz')}
 `);
 
 // 6.6 linear vs exponential
@@ -456,6 +462,7 @@ ${header('6', 'Unit 6 Summary')}
     <p><b>Tiny</b> number &rarr; <b>−</b> exponent<br><span style="white-space:nowrap">0.0037 = 3.7 × 10<sup>−3</sup></span></p>
   </div>
 </div>
+${quiz('6.11', 'Unit 6 Test', 'Test')}
 `);
 
 // ---------- styles ----------
@@ -465,7 +472,8 @@ const css = `
 * { box-sizing: border-box; }
 body { margin: 0; font-family: 'Lexend', sans-serif; color: #1d1d1f; font-size: 15.5px; line-height: 1.35; }
 .page { width: 8.5in; height: 11in; padding: 0.45in 0.55in 0.5in; position: relative; page-break-after: always; overflow: hidden; }
-.foot { position: absolute; bottom: 0.25in; left: 0.55in; right: 0.55in; display: flex; justify-content: space-between; font-size: 11.5px; color: #888; }
+.foot { position: absolute; bottom: 0.25in; left: 0.55in; right: 0.55in; display: flex; justify-content: space-between; font-size: 11.5px; color: #888; align-items: flex-end; }
+.foot span:last-child { font-size: 20px; line-height: 1; font-weight: 800; color: #1f3a5f; }
 sup { font-size: 0.68em; line-height: 0; }
 s { text-decoration-thickness: 1.5px; text-decoration-color: #c62828; }
 
@@ -591,7 +599,7 @@ h3 { color: #1f3a5f; font-size: 18.4px; margin: 0 0 8px; }
 table.toc { border-collapse: collapse; width: 100%; font-size: 14.9px; }
 table.toc td { padding: 4px 6px; border-bottom: 1px solid #e3e3e3; }
 table.toc td:first-child { font-weight: 700; color: #1f3a5f; width: 38px; }
-table.toc td:last-child { color: #888; text-align: right; white-space: nowrap; }
+table.toc td:last-child { color: #1f3a5f; font-weight: 700; font-size: 16.5px; text-align: right; white-space: nowrap; }
 table.toc tr.dim td { color: #999; }
 table.toc tr.star td { font-weight: 700; }
 ul.check { list-style: none; padding: 0; margin: 0; font-size: 15.5px; }
@@ -615,6 +623,18 @@ table.srules td { padding: 7px 8px; border-bottom: 1px solid #e3e3e3; }
 table.srules td:last-child { font-size: 19.5px; text-align: right; white-space: nowrap; }
 .sorder { margin-top: 8px; font-size: 15.5px; background: #eef3f9; border-radius: 6px; padding: 6px 10px; }
 .keybanner { position: absolute; top: 0.18in; right: 0.55in; color: #c62828; font-weight: 700; font-size: 12.6px; letter-spacing: 1px; }
+.quiz { display: flex; align-items: center; justify-content: center; gap: 26px; margin-top: 14px; }
+.quiz img { width: 126px; height: auto; }
+.bub { position: relative; background: #fff; border: 3px solid #c8102e; border-radius: 18px; padding: 12px 22px; font-size: 17px; }
+.bub .bt { font-size: 32px; font-weight: 800; color: #c8102e; line-height: 1.15; }
+.bub .bn { font-size: 19px; font-weight: 700; margin: 2px 0; }
+.bub::before { content: ""; position: absolute; left: -11px; top: 50%; width: 16px; height: 16px; margin-top: -10px; background: #fff; border: solid #c8102e; border-width: 0 0 3px 3px; transform: rotate(45deg); }
+.sumgrid + .quiz { margin-top: 8px; }
+.sumgrid + .quiz img { width: 118px; }
+.bub .by { font-size: 14px; color: #555; margin-top: 3px; }
+.quiz.mini { gap: 18px; margin-top: 12px; }
+.quiz.mini img { width: 100px; }
+.quiz.mini .bub { padding: 8px 12px; font-size: 14.5px; }
 `;
 
 function html(mode) {
